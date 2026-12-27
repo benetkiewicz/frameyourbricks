@@ -4,7 +4,7 @@ import { GUIDE_URL } from '../lib/frame'
 import Icon from './Icon.astro'
 interface Props { build: Build }
 const { build } = Astro.props
-const { kind, pieces, steps, note, designer, plans, price } = build.data
+const { kind, pieces, steps, note, designer, plans, price, inspiredBy } = build.data
 const [main, ...others] = filesOf(build)
 ---
 <section class="action" aria-labelledby="action-title">
@@ -34,6 +34,9 @@ const [main, ...others] = filesOf(build)
       <h2 id="action-title">Have a good look</h2>
       <a class="btn" href="#floors" data-ride="top"><Icon name="eye" /><span>Peek inside</span></a>
       <p>I made this one up as I went, so there is nothing to download.</p>
+      {inspiredBy && (
+        <p>Inspired by <a href={inspiredBy.url} rel="noopener">{inspiredBy.name} by {inspiredBy.designer}{inspiredBy.mocId && <>, <span class="nowrap">{inspiredBy.mocId}</span></>}, on {inspiredBy.store}</a></p>
+      )}
       <p><a href="/#how-it-works">See how to make up your own</a></p>
     </>
   )}

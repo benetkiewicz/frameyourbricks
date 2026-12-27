@@ -141,7 +141,7 @@ main:focus { outline: 0 }
 .prop-owl.on-frame { width: 12%; bottom: 98.5%; right: 14% }
 .prop-awning.on-frame { width: 33%; top: -1.5%; left: -7% }
 .prop-brick.on-frame { width: 15%; bottom: 98.5%; right: 12% }
-.prop-astronaut.on-frame { width: 21%; top: 34%; left: -8%; rotate: -14deg }
+.prop-astronaut.on-frame { width: 21%; top: 60%; left: -8%; rotate: -14deg }
 .prop-steam.on-frame { width: 20%; bottom: 98%; right: 4% }
 .prop-snowflake.on-frame { width: 18%; top: -8%; left: -7% }
 .prop-tape.on-frame { width: 27%; bottom: 99%; right: 3% }
@@ -296,6 +296,7 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
 .story p + p { margin-top: .8em }
 .action { position: relative; display: grid; gap: 16px; margin-top: 8px; padding: 22px 24px 24px; border: var(--line); background: var(--chalk); box-shadow: 10px 10px 0 var(--ink) }
 .action h2 { font-size: 1.5rem }
+.action p > a:only-child { display: inline-block; padding-block: 8px; margin-block: -8px }
 .action .btn { background: var(--sun) }
 .files { border-block: 2px solid }
 .files li + li { border-top: 2px dashed }
@@ -348,6 +349,9 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
 .guide .facts div { flex-direction: column-reverse; gap: 4px }
 .guide .facts dd { font-size: 2.4rem }
 .guide .also { margin: 0 }
+.stairs li:has(.backdrop) { padding-bottom: 56px }
+.backdrop { display: block; margin-bottom: 18px; border: var(--line) }
+.backdrop img { display: block; width: 100%; height: auto }
 .guide-steps .floor { padding: 56px 0 92px }
 .guide-steps .floor-3 { --room: var(--pool) }
 .guide-steps .floor-3 .window { order: 1 }

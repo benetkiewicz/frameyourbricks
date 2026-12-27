@@ -28,6 +28,7 @@ const builds = defineCollection({
         set: z.strictObject({ name: z.string(), number: z.string(), plus: z.string().optional() }).optional(),
         designer: z.strictObject({ name: z.string(), url: z.url().optional() }).optional(),
         plans: z.strictObject({ store: z.string(), url: z.url(), mocId: z.string().optional() }).optional(),
+        inspiredBy: z.strictObject({ name: z.string(), designer: z.string(), store: z.string(), url: z.url(), mocId: z.string().optional() }).optional(),
         photo: image(),
         unframed: z.boolean().default(false),
         alt: z.string(),
@@ -51,6 +52,7 @@ const builds = defineCollection({
         if (build.kind !== 'free' && build.files.length) fail(`A ${build.kind} build cannot offer files`)
         if (build.kind === 'credited' && !(build.designer && build.plans)) fail('A credited build needs designer and plans')
         if (build.kind !== 'credited' && build.price) fail(`Only a credited build has a price, not a ${build.kind} one`)
+        if (build.kind === 'credited' && build.inspiredBy) fail('inspiredBy is for your own designs: a credited build names its designer')
         if (build.photo.width !== build.photo.height) fail('photo must be square: run npm run straighten first')
       }),
 })

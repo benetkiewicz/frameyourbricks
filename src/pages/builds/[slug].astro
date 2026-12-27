@@ -34,7 +34,11 @@ const description = data.search?.description ?? `${data.name}${byline}, a framed
 const [mainFile] = filesOf(build)
 const size = [data.pieces && `${data.pieces} pieces`, data.steps && `${data.steps} steps`].filter(Boolean).join(' · ')
 const designUrl = data.designer?.url ?? data.plans?.url
-const provenance = data.set || data.designer || data.photos.length > 0
+const provenance = data.set || data.designer || data.inspiredBy || data.photos.length > 0
+const basedOn = [
+  data.set && { '@type': 'Product', name: `LEGO ${data.set.name}`, sku: data.set.number, brand: { '@type': 'Brand', name: 'LEGO' } },
+  data.inspiredBy && { '@type': 'CreativeWork', name: data.inspiredBy.name, url: data.inspiredBy.url, creator: { '@type': 'Person', name: data.inspiredBy.designer } },
+].filter(Boolean)
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CreativeWork',
@@ -43,7 +47,7 @@ const jsonLd = {
   url: SITE + path,
   image: { '@type': 'ImageObject', contentUrl: SITE + image, caption: data.alt },
   ...(data.designer && { creator: { '@type': 'Person', name: data.designer.name, ...(data.designer.url && { url: data.designer.url }) } }),
-  ...(data.set && { isBasedOn: { '@type': 'Product', name: `LEGO ${data.set.name}`, sku: data.set.number, brand: { '@type': 'Brand', name: 'LEGO' } } }),
+  ...(basedOn.length > 0 && { isBasedOn: basedOn }),
 }
 ---
 <Base {title} {description} {path} room={data.room} {image} imageAlt={data.alt} {jsonLd} article>
@@ -102,6 +106,9 @@ const jsonLd = {
               {data.set && <div><dt>{data.set.plus ? 'Bricks' : 'Original set'}</dt><dd>LEGO {data.set.name}, {data.set.number}{data.set.plus && `, plus ${data.set.plus}`}</dd></div>}
               {data.designer && (
                 <div><dt>Frame design</dt><dd>{designUrl ? <a href={designUrl} rel="noopener">{data.designer.name}{data.plans?.mocId && `, ${data.plans.mocId}`}</a> : data.designer.name}</dd></div>
+              )}
+              {data.inspiredBy && (
+                <div><dt>Inspired by</dt><dd><a href={data.inspiredBy.url} rel="noopener">{data.inspiredBy.name} by {data.inspiredBy.designer}{data.inspiredBy.mocId && `, ${data.inspiredBy.mocId}`}</a></dd></div>
               )}
               {data.kind === 'credited' && <div><dt>Built by</dt><dd>Me{data.price === 'paid' && ', from the instructions'}</dd></div>}
             </dl>

@@ -63,8 +63,8 @@ price: paid        # or free
 ```
 
 The badge then says "Paid plans by …" or "Free plans by …", and `paid` adds that you bought the instructions. Without the
-line the site does not mention a price. After Hours at Hogwarts, Hogwarts Express and Lunar Space Station have no `price`
-yet, because it is not known.
+line the site does not mention a price. After Hours at Hogwarts and Hogwarts Express have no `price` yet, because it is not
+known.
 
 ### All the fields
 
@@ -80,6 +80,7 @@ yet, because it is not known.
 | `price` | no | Only for `credited`: `free` or `paid` |
 | `set` | no | `{ name, number }` of the set the bricks came from, and optionally `plus`, such as `plus: some spares` |
 | `designer`, `plans` | credited | `{ name }` and `{ store, url, mocId }` |
+| `inspiredBy` | no | Only for your own designs: `{ name, designer, store, url, mocId }` of the build that gave you the idea. The page credits it and links to it |
 | `pieces`, `steps`, `files`, `note` | no | Shown in the action box. File sizes are read from disk |
 | `photos` | no | More pictures: `src`, `alt`, and optionally `caption`, `credit` |
 | `prop` | no | Decoration on the frame: `awning`, `owl`, `palm`, `brick`, `astronaut`, `steam` or `snowflake` |
@@ -108,7 +109,7 @@ printable PDF.
 ## Still to do
 
 - [ ] Try the lift in Safari, in Firefox and on a real phone. So far it has only been tested in Chromium.
-- [ ] Look up whether the three beewiks designs are free or paid on Rebrickable, and add the `price` line to each.
+- [ ] Look up whether the two beewiks designs (After Hours at Hogwarts, Hogwarts Express) are free or paid on Rebrickable, and add the `price` line to each.
 
 ## Put it on Vercel
 
