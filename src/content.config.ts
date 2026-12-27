@@ -18,15 +18,16 @@ const builds = defineCollection({
     z
       .strictObject({
         name: z.string(),
-        kind: z.enum(['free', 'freestyle', 'paid', 'spotted']),
+        kind: z.enum(['free', 'freestyle', 'credited']),
+        price: z.enum(['free', 'paid']).optional(),
         order: z.number().default(100),
         filler: z.boolean().default(false),
         room: z.enum(['pool', 'bubblegum', 'lime', 'sun']),
-        prop: z.enum(['awning', 'owl', 'palm', 'brick', 'mug', 'astronaut', 'duck', 'plane']).optional(),
+        prop: z.enum(['awning', 'owl', 'palm', 'brick', 'astronaut', 'steam', 'snowflake']).optional(),
         scene: z.enum(['street', 'castle', 'harbour']).optional(),
-        set: z.strictObject({ name: z.string(), number: z.string() }).optional(),
+        set: z.strictObject({ name: z.string(), number: z.string(), plus: z.string().optional() }).optional(),
         designer: z.strictObject({ name: z.string(), url: z.url().optional() }).optional(),
-        buy: z.strictObject({ store: z.string(), url: z.url(), mocId: z.string().optional() }).optional(),
+        plans: z.strictObject({ store: z.string(), url: z.url(), mocId: z.string().optional() }).optional(),
         photo: image(),
         unframed: z.boolean().default(false),
         alt: z.string(),
@@ -46,7 +47,8 @@ const builds = defineCollection({
         const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
         if (build.kind === 'free' && !build.files.length) fail('A free build needs at least one entry in files')
         if (build.kind !== 'free' && build.files.length) fail(`A ${build.kind} build cannot offer files`)
-        if (build.kind === 'paid' && !(build.designer && build.buy)) fail('A paid build needs designer and buy')
+        if (build.kind === 'credited' && !(build.designer && build.plans)) fail('A credited build needs designer and plans')
+        if (build.kind !== 'credited' && build.price) fail(`Only a credited build has a price, not a ${build.kind} one`)
         if (build.photo.width !== build.photo.height) fail('photo must be square: run npm run straighten first')
       }),
 })

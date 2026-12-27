@@ -16,7 +16,7 @@ npm run preview    # shows the finished dist/
 
 ## Add a build
 
-1. **Create the page.** Pick a kind: `free`, `freestyle`, `paid` or `spotted`.
+1. **Create the page.** Pick a kind: `free`, `freestyle` or `credited`.
 
    ```powershell
    npm run new -- castle-kitchen --kind freestyle
@@ -52,8 +52,19 @@ the build stops and tells you which file and which field.
 |---|---|---|---|
 | `free` | Free plans | Download the first file | `files`, saved in `public/downloads/<slug>/` |
 | `freestyle` | Freestyle · no plans | Peek inside | nothing extra |
-| `paid` | Paid plans by … | Get the plans on … | `designer` and `buy` |
-| `spotted` | Spotted · photo only | Peek inside | nothing extra |
+| `credited` | Plans by … | Get the plans on … | `designer` and `plans` |
+
+`free` and `freestyle` are your own designs. `credited` is a frame you built from somebody else's design. If you know what
+the plans cost, add one line under `kind`:
+
+```yaml
+kind: credited
+price: paid        # or free
+```
+
+The badge then says "Paid plans by …" or "Free plans by …", and `paid` adds that you bought the instructions. Without the
+line the site does not mention a price. After Hours at Hogwarts, Hogwarts Express and Lunar Space Station have no `price`
+yet, because it is not known.
 
 ### All the fields
 
@@ -64,11 +75,12 @@ the build stops and tells you which file and which field.
 | `room` | yes | Wall colour: `pool`, `bubblegum`, `lime` or `sun` |
 | `floors` | yes | Exactly three, top to ground: `title`, and optionally `text`, `crop` |
 | `order` | no | Lowest first |
-| `set` | no | `{ name, number }` of the original set |
-| `designer`, `buy` | paid | `{ name, url }` and `{ store, url, mocId }` |
+| `price` | no | Only for `credited`: `free` or `paid` |
+| `set` | no | `{ name, number }` of the set the bricks came from, and optionally `plus`, such as `plus: some spares` |
+| `designer`, `plans` | credited | `{ name }` and `{ store, url, mocId }` |
 | `pieces`, `steps`, `files`, `note` | no | Shown in the action box. File sizes are read from disk |
 | `photos` | no | More pictures: `src`, `alt`, and optionally `caption`, `credit` |
-| `prop` | no | Decoration on the frame: `awning`, `owl`, `palm`, `brick`, `mug`, `astronaut`, `duck` or `plane` |
+| `prop` | no | Decoration on the frame: `awning`, `owl`, `palm`, `brick`, `astronaut`, `steam` or `snowflake` |
 | `scene` | no | Wall drawing behind the frame: `street`, `castle` or `harbour`. Without it the wall stays plain |
 | `unframed` | no | `true` draws a frame around a picture that has none |
 | `filler` | no | `true` marks a placeholder: listed in the gallery, never on the home page |
@@ -76,23 +88,19 @@ the build stops and tells you which file and which field.
 A crop is `[left, top, width, height]` in percent of the photo. Make it as wide as the floor: "floor by floor" shows it as
 a strip, and the lift fits it to the frame and dims the other floors. Without a crop, a floor is a neat third.
 
-### Remove the filler builds
+### Remove the filler build
 
-Five builds are marked `filler: true`: Espresso Lane, The Office, Central Perk, Lunar Space Station, and Joey & Chandler's
-Apartment. Delete their folders in `src/content/builds/` (and `public/downloads/espresso-lane/`) and push. An empty
-filter disappears by itself.
+Only Espresso Lane is still marked `filler: true`. Delete its folder in `src/content/builds/` and
+`public/downloads/espresso-lane/`, then push. An empty filter disappears by itself.
 
 ### Change the big frame on the home page
 
 `src/lib/stack.ts` says which floor of which build goes where.
 
-## Before launch
+## Still to do
 
 - [ ] Try the lift in Safari, in Firefox and on a real phone. So far it has only been tested in Chromium.
-- [ ] Credit or replace the four spotted photos (The Office, Central Perk, Lunar Space Station, and Joey & Chandler's
-      Apartment, all marked `filler: true`). Nobody has given permission to use them yet.
-- [ ] Rename the branch `revamp` to `main`.
-- [ ] Connect the repository to Vercel and add the domain. The steps are below.
+- [ ] Look up whether the three beewiks designs are free or paid on Rebrickable, and add the `price` line to each.
 
 ## Put it on Vercel
 

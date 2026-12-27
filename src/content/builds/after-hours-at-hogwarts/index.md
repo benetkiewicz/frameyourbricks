@@ -1,10 +1,15 @@
 ---
 name: After Hours at Hogwarts
-kind: freestyle
+kind: credited
 order: 2
 room: bubblegum
 prop: owl
 scene: castle
+designer: { name: beewiks }
+plans:
+  store: Rebrickable
+  url: "https://rebrickable.com/mocs/MOC-37493/beewiks/harry-potter-in-photo-frame/"
+  mocId: MOC-37493
 photo: ./photo.jpg
 alt: "Black shadow-box frame with a sand-coloured LEGO castle: a potions tower, a study room, a potions bench, and a brick archway with a ghost under it."
 summary: "Lights out was an hour ago and nobody has noticed. The potions master is glowering in his tower, two students are practising with their wands, and a ghost is running off with a diary."

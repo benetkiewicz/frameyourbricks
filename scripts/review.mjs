@@ -8,14 +8,15 @@ const out = process.argv[2] ?? 'review/latest'
 const PAGES = {
   home: '/',
   gallery: '/builds/',
-  'build-free': '/builds/saturday-at-espresso-lane/',
-  'build-freestyle': '/builds/after-hours-at-hogwarts/',
-  'build-paid': '/builds/pirates-of-barracuda-bay/',
-  'build-spotted': '/builds/central-perk/',
-  'gallery-spotted': '/builds/kind/spotted/',
+  yule: '/builds/countdown-to-the-yule-ball/',
+  express: '/builds/hogwarts-express/',
+  hogwarts: '/builds/after-hours-at-hogwarts/',
+  station: '/builds/lunar-space-station/',
+  pirates: '/builds/pirates-of-barracuda-bay/',
+  saturday: '/builds/saturday-at-espresso-lane/',
+  'gallery-credited': '/builds/kind/credited/',
 }
-// Extra shot of the screen after pressing a lift button.
-const RIDE = { page: 'build-paid', floor: 'Middle' }
+const LIFT_SCREENSHOTS = { yule: 'Middle', express: 'Top' }
 await mkdir(out, { recursive: true })
 const site = await serve()
 // Playwright's own headless shell. Never set `channel`: installed Chrome and Edge are off limits here.
@@ -60,11 +61,11 @@ async function visit(name, path, width) {
   await page.waitForTimeout(900)
   const shot = await page.screenshot({ fullPage: true, animations: 'disabled' })
   await sharp(shot).resize({ width: phone ? 780 : width }).png({ palette: true, quality: 90 }).toFile(`${out}/${name}-${width}.png`)
-  if (name === RIDE.page) {
-    await page.locator('.panel label', { hasText: RIDE.floor }).click()
+  if (LIFT_SCREENSHOTS[name]) {
+    await page.locator('.panel label', { hasText: LIFT_SCREENSHOTS[name] }).click()
     await page.locator('.lift').scrollIntoViewIfNeeded()
     await page.waitForTimeout(1200)
-    await sharp(await page.screenshot()).resize({ width: phone ? 780 : width }).png({ palette: true, quality: 90 }).toFile(`${out}/lift-${RIDE.floor.toLowerCase()}-${width}.png`)
+    await sharp(await page.screenshot()).resize({ width: phone ? 780 : width }).png({ palette: true, quality: 90 }).toFile(`${out}/lift-${name}-${width}.png`)
   }
   await context.close()
   return { page: name, width, first, scrolled: { ...bytes }, cls: +cls.toFixed(4), lcp, overflow, small, problems }

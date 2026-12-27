@@ -1,4 +1,4 @@
-// npm run new -- my-slug --kind free|freestyle|paid|spotted
+// npm run new -- my-slug --kind free|freestyle|credited
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 
@@ -12,13 +12,13 @@ files:            # put these in public/downloads/${slug}/, the first one become
 note: One thing to watch out for.
 `,
   freestyle: '',
-  paid: `designer: { name: Designer, url: "https://rebrickable.com/" }
-buy: { store: Rebrickable, url: "https://rebrickable.com/", mocId: MOC-00000 }
+  credited: `designer: { name: Designer }
+plans: { store: Rebrickable, url: "https://rebrickable.com/", mocId: MOC-00000 }
+# price: paid     # or free. Leave it out while you do not know
 `,
-  spotted: '',
 }
 if (!/^[a-z0-9-]+$/.test(slug ?? '') || slug === 'kind' || !(values.kind in extras)) {
-  console.error('Usage: npm run new -- my-slug --kind free|freestyle|paid|spotted')
+  console.error('Usage: npm run new -- my-slug --kind free|freestyle|credited')
   process.exit(1)
 }
 const folder = `src/content/builds/${slug}`

@@ -19,7 +19,7 @@ const stack = STACK.map(({ slug, floor, sign }) => {
   return { build, sign, floor: floorsOf(build)[floor] }
 })
 const crossing = { street: 'spill', castle: 'ghost', harbour: 'tentacle' } as const
-const cta = { free: 'Get the free plans', freestyle: 'Look around inside', paid: 'See the whole build', spotted: 'See the photo' }
+const cta = { free: 'Get the free plans', freestyle: 'Look around inside', credited: 'See the whole build' }
 const description = 'Fan-made LEGO® builds that trim big sets down to three floors of tiny stories, a few studs deep, inside an IKEA picture frame.'
 ---
 <Base
@@ -50,7 +50,7 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
         <p class="depth">Only a few studs deep</p>
       </div>
       <div class="hero-copy">
-        <p>I take a big LEGO® set, keep the best three scenes and rebuild them a few studs deep, so the whole thing hangs on a wall in an IKEA picture frame.</p>
+        <p>Take a big LEGO® set, keep the best three scenes and rebuild them a few studs deep. Now the whole thing hangs on a wall in an IKEA picture frame.</p>
         <a class="btn" href="/builds/">See all the builds<Icon name="next" /></a>
       </div>
     </div>

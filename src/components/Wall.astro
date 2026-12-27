@@ -12,7 +12,7 @@ const all = await allBuilds()
 const builds = kind ? all.filter(b => b.data.kind === kind) : all
 const path = kind ? `/builds/kind/${kind}/` : '/builds/'
 const heading = kind ? KINDS[kind].heading : 'All the builds'
-const intro = kind ? KINDS[kind].intro : 'Everything on the wall: my own frames first, then a few good ones I found out there.'
+const intro = kind ? KINDS[kind].intro : 'Everything on the wall. Some designs are mine, the others say whose they are.'
 const filters = [
   { label: 'All', href: '/builds/', count: all.length, current: !kind },
   ...(Object.keys(KINDS) as Kind[])
@@ -20,13 +20,13 @@ const filters = [
     .filter(f => f.count > 0),
 ]
 
-// Rows of uneven frames on a 12-column wall. The widest frame of a row always goes to an owner build.
-const ROWS = [[7, 5], [6, 3, 3], [4, 5, 3], [5, 7]]
+// Rows of uneven frames on a 12-column wall.
+const ROWS = [[7, 5], [5, 7], [6, 3, 3], [4, 5, 3]]
 const WALLS = ['pool', 'bubblegum', 'lime', 'sun']
 const rows: { room: string; items: { build: Build; span: number; index: number }[] }[] = []
 for (let next = 0; next < builds.length; ) {
   const left = builds.length - next
-  const pattern = left === 1 ? [6] : left === 2 || left === 4 ? [7, 5] : ROWS[rows.length % ROWS.length]
+  const pattern = left === 1 ? [6] : left === 2 || left === 4 ? ROWS[rows.length % 2] : ROWS[rows.length % ROWS.length]
   const items = pattern.map((span, i) => ({ build: builds[next + i], span, index: next + i }))
   rows.push({ room: WALLS[rows.length % WALLS.length], items })
   next += pattern.length
@@ -40,7 +40,7 @@ const jsonLd = {
   itemListElement: builds.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.data.name, url: SITE + buildUrl(b) })),
 }
 const title = kind ? `${heading}: framed LEGO® builds | Frame Your Bricks` : 'All framed LEGO® builds | Frame Your Bricks'
-const description = kind ? `${intro} LEGO® builds a few studs deep, in 25 × 25 cm frames.` : 'Browse every framed LEGO® build: free plans, freestyle builds, paid plans by other designers and frames spotted online.'
+const description = kind ? `${intro} LEGO® builds a few studs deep, in 25 × 25 cm frames.` : 'Browse every framed LEGO® build: free plans, freestyle builds, and designs by other builders with a link to their plans.'
 ---
 <Base {title} {description} {path} room="plaster" {jsonLd}>
   <section class="room room-plaster gallery">
