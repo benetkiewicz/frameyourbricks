@@ -1,0 +1,120 @@
+---
+import { render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import ActionBox from '../../components/ActionBox.astro'
+import Badge from '../../components/Badge.astro'
+import Icon from '../../components/Icon.astro'
+import Lift from '../../components/Lift.astro'
+import Photo from '../../components/Photo.astro'
+import { allBuilds, buildUrl, floorsOf, tiltOf, SITE, type Build } from '../../lib/builds'
+
+export async function getStaticPaths() {
+  const builds = await allBuilds()
+  return builds.map((build, i) => {
+    const neighbours = [...builds.slice(i + 1), ...builds.slice(0, i)].slice(0, 2)
+    return { params: { slug: build.id }, props: { build, neighbours } }
+  })
+}
+interface Props { build: Build; neighbours: Build[] }
+const { build, neighbours } = Astro.props
+const { data } = build
+// The lift enlarges this file almost three times, so ask for more pixels than the resting size needs.
+const LIFT_SIZES = '(min-width: 900px) 1600px, 120vw'
+const { Content } = await render(build)
+const floors = floorsOf(build)
+const path = buildUrl(build)
+const image = `/og/${build.id}.jpg`
+const byline = data.kind === 'paid' ? ` by ${data.designer!.name}` : ''
+const description = `${data.name}${byline}, a framed LEGO® build. ${data.summary}`
+const provenance = data.set || data.designer || data.photos.length > 0
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.name,
+  description: data.summary,
+  url: SITE + path,
+  image: { '@type': 'ImageObject', contentUrl: SITE + image, caption: data.alt },
+  ...(data.designer && { creator: { '@type': 'Person', name: data.designer.name, ...(data.designer.url && { url: data.designer.url }) } }),
+  ...(data.set && { isBasedOn: { '@type': 'Product', name: `LEGO ${data.set.name}`, sku: data.set.number, brand: { '@type': 'Brand', name: 'LEGO' } } }),
+}
+---
+<Base title={`${data.name}${byline} | Frame Your Bricks`} {description} {path} room={data.room} {image} imageAlt={data.alt} {jsonLd}>
+  <article>
+    <section class={`room room-${data.room} flat`}>
+      <div class="wrap">
+        <header class="flat-title">
+          <a class="up" href="/builds/"><Icon name="back" />All builds</a>
+          <Badge {build} />
+          <h1>{data.name}</h1>
+        </header>
+        <Lift {build} id="lift" sizes={LIFT_SIZES} widths={[480, 800, 1200, 1600]} eager />
+        <div class="flat-copy">
+          {data.set
+            ? <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}</p>
+            : <p class="set">A framed LEGO® build</p>}
+          <div class="story"><Content /></div>
+          <ActionBox {build} />
+        </div>
+      </div>
+    </section>
+
+    <section class={`floors room-${data.room}`} aria-label="Floor by floor">
+      {floors.map((floor, i) => (
+        <div class={`floor floor-${i}`}>
+          <div class="wrap">
+            <a class="window" href="#lift" data-ride={floor.key} aria-label={`Take the lift to the ${floor.level.toLowerCase()} floor`}>
+              <Photo src={data.photo} crop={floor.crop} alt="" sizes="(min-width: 900px) 58vw, 92vw" widths={[480, 800, 1200]} />
+            </a>
+            <div>
+              <p class="floor-sign">{floor.level} floor</p>
+              <h2>{floor.title}</h2>
+              {floor.text && <p>{floor.text}</p>}
+            </div>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    {provenance && (
+      <section class="room room-plaster origin" aria-labelledby="origin-title">
+        <div class="wrap">
+          <div>
+            <h2 id="origin-title">Where it came from</h2>
+            <dl>
+              {data.set && <div><dt>Original set</dt><dd>LEGO {data.set.name}, {data.set.number}</dd></div>}
+              {data.designer && (
+                <div><dt>Frame design</dt><dd>{data.designer.url ? <a href={data.designer.url} rel="noopener">{data.designer.name}{data.buy?.mocId && `, ${data.buy.mocId}`}</a> : data.designer.name}</dd></div>
+              )}
+              {data.kind === 'paid' && <div><dt>Built by</dt><dd>Me, from the instructions</dd></div>}
+            </dl>
+          </div>
+          {data.photos.map(photo => (
+            <figure>
+              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 46vw, 90vw" widths={[480, 800, 1200]} />
+              {(photo.caption || photo.credit) && <figcaption>{photo.caption}{photo.credit && ` Photo: ${photo.credit}`}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+
+  <nav class="room room-sun next-door" aria-labelledby="next-title">
+    <div class="wrap">
+      <div>
+        <h2 id="next-title">Next door</h2>
+        <a class="btn" href="/builds/">See all the builds<Icon name="next" /></a>
+      </div>
+      <ul>
+        {neighbours.map(b => (
+          <li class={`room-${b.data.room}`} style={`--tilt:${tiltOf(b)}deg`}>
+            <a href={buildUrl(b)}>
+              <span class="hang"><span class:list={['photo', { unframed: b.data.unframed }]}><Photo src={b.data.photo} alt="" sizes="(min-width: 900px) 22vw, 42vw" widths={[320, 480, 640]} quality={45} /></span></span>
+              <span class="plate-name">{b.data.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</Base>

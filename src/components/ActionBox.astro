@@ -1,0 +1,53 @@
+---
+import { filesOf, type Build } from '../lib/builds'
+import Icon from './Icon.astro'
+interface Props { build: Build }
+const { build } = Astro.props
+const { kind, pieces, steps, note, designer, buy } = build.data
+const [main, ...others] = filesOf(build)
+---
+<section class="action" aria-labelledby="action-title">
+  {kind === 'free' && (
+    <>
+      <h2 id="action-title">Build it yourself</h2>
+      <a class="btn" href={main.href} download>
+        <Icon name="down" /><span>Download the {main.label.toLowerCase().replace('building ', '')} <small>{main.type}, {main.size}</small></span>
+      </a>
+      {others.length > 0 && (
+        <ul class="files">
+          {others.map(f => <li><a href={f.href} download>{f.label} <small>{f.type}, {f.size}</small></a></li>)}
+        </ul>
+      )}
+      {(pieces || steps) && (
+        <dl class="facts">
+          {pieces && <div><dt>pieces</dt><dd>{pieces}</dd></div>}
+          {steps && <div><dt>steps</dt><dd>{steps}</dd></div>}
+          <div><dt>floors</dt><dd>3</dd></div>
+        </dl>
+      )}
+      {note && <p class="note"><strong>Builder’s note:</strong> {note}</p>}
+    </>
+  )}
+  {kind === 'freestyle' && (
+    <>
+      <h2 id="action-title">Have a good look</h2>
+      <a class="btn" href="#lift"><Icon name="eye" /><span>Peek inside, floor by floor</span></a>
+      <p>I made this one up as I went, so there is nothing to download.</p>
+      <p><a href="/#how-it-works">See how to make up your own</a></p>
+    </>
+  )}
+  {kind === 'paid' && buy && designer && (
+    <>
+      <h2 id="action-title">Build it yourself</h2>
+      <a class="btn" href={buy.url} rel="noopener"><Icon name="out" /><span>Get the plans on {buy.store}</span></a>
+      <p>I bought the instructions and built it. {buy.mocId ? <span class="nowrap">{buy.mocId}</span> : 'It'} is {designer.name}’{designer.name.endsWith('s') ? '' : 's'} design.</p>
+    </>
+  )}
+  {kind === 'spotted' && (
+    <>
+      <h2 id="action-title">Have a good look</h2>
+      <a class="btn" href="#lift"><Icon name="eye" /><span>Peek inside, floor by floor</span></a>
+      <p>This is somebody else’s build. I found the photo online and have no plans to share.</p>
+    </>
+  )}
+</section>

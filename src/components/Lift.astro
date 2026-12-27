@@ -1,0 +1,35 @@
+---
+import { floorsOf, tiltOf, zoomTo, type Build } from '../lib/builds'
+import Photo from './Photo.astro'
+import Prop from './Prop.astro'
+
+interface Props { build: Build; id?: string; sizes: string; widths: number[]; eager?: boolean; quality?: number }
+const { build, id, sizes, widths, eager, quality } = Astro.props
+const floors = floorsOf(build)
+const zooms = floors.map(f => `--${f.key}:${zoomTo(f.zoom)}`).join(';')
+---
+<div class="lift" {id} data-lift>
+  <div class="hang" style={`--tilt:${tiltOf(build)}deg`}>
+    <div class:list={['photo', { unframed: build.data.unframed }]} style={zooms}>
+      <Photo src={build.data.photo} alt={build.data.alt} {sizes} {widths} {eager} {quality} />
+    </div>
+    {build.data.prop && <Prop name={build.data.prop} class="on-frame" color="#f0392b" />}
+  </div>
+  <fieldset class="panel">
+    <legend class="sr">Take the lift to a floor of {build.data.name}</legend>
+    {floors.map(f => (
+      <label>
+        <input type="radio" name={`lift-${build.id}`} value={f.key} />
+        <span class="button-light" aria-hidden="true"></span>{f.level}<span class="sr">: {f.title}</span>
+      </label>
+    ))}
+    <label>
+      <input type="radio" name={`lift-${build.id}`} value="whole" checked />
+      <span class="button-light" aria-hidden="true"></span>Whole frame
+    </label>
+  </fieldset>
+  <div class="captions" aria-hidden="true">
+    {floors.map(f => <p data-floor={f.key}>{f.title}</p>)}
+    <p data-floor="whole">Press a floor and the lift takes you in.</p>
+  </div>
+</div>

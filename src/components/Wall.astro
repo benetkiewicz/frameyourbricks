@@ -1,0 +1,68 @@
+---
+import { allBuilds, badgeText, buildUrl, tiltOf, KINDS, SITE, type Build, type Kind } from '../lib/builds'
+import Base from '../layouts/Base.astro'
+import Badge from './Badge.astro'
+import Photo from './Photo.astro'
+import Prop from './Prop.astro'
+
+interface Props { kind?: Kind }
+const { kind } = Astro.props
+const all = await allBuilds()
+const builds = kind ? all.filter(b => b.data.kind === kind) : all
+const path = kind ? `/builds/kind/${kind}/` : '/builds/'
+const heading = kind ? KINDS[kind].heading : 'All the builds'
+const intro = kind ? KINDS[kind].intro : 'Everything on the wall: my own frames first, then a few good ones I found out there.'
+const filters = [
+  { label: 'All', href: '/builds/', count: all.length, current: !kind },
+  ...(Object.keys(KINDS) as Kind[])
+    .map(k => ({ label: KINDS[k].filter, href: `/builds/kind/${k}/`, count: all.filter(b => b.data.kind === k).length, current: k === kind }))
+    .filter(f => f.count > 0),
+]
+
+// Rows of uneven frames on a 12-column wall. The widest frame of a row always goes to an owner build.
+const ROWS = [[7, 5], [6, 3, 3], [4, 5, 3], [5, 7]]
+const spans: number[] = []
+for (let row = 0, left = builds.length; left > 0; row++) {
+  const pattern = left === 1 ? [6] : left === 2 ? [7, 5] : left === 4 ? [7, 5] : ROWS[row % ROWS.length]
+  spans.push(...pattern)
+  left -= pattern.length
+}
+const sizesFor = (span: number) => `(min-width: 900px) ${Math.round(span * 6.7)}vw, 84vw`
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: heading,
+  itemListElement: builds.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.data.name, url: SITE + buildUrl(b) })),
+}
+const title = kind ? `${heading}: framed LEGO® builds | Frame Your Bricks` : 'All framed LEGO® builds | Frame Your Bricks'
+const description = kind ? `${intro} LEGO® builds a few studs deep, in 25 × 25 cm frames.` : 'Browse every framed LEGO® build: free plans, freestyle builds, paid plans by other designers and frames spotted online.'
+---
+<Base {title} {description} {path} room="plaster" {jsonLd}>
+  <section class="room room-plaster gallery">
+    <div class="wrap">
+      <h1>{heading}</h1>
+      <p class="lead">{intro}</p>
+      <nav class="filters" aria-label="Filter builds">
+        {filters.map(f => <a href={f.href} aria-current={f.current ? 'page' : undefined}>{f.label} <span class="count">{f.count}</span></a>)}
+      </nav>
+      <ul class="wall">
+        {builds.map((build: Build, i) => (
+          <li class={`room-${build.data.room}`} style={`--span:${spans[i]};--tilt:${tiltOf(build)}deg`}>
+            <a href={buildUrl(build)}>
+              <span class="hang">
+                <span class:list={['photo', { unframed: build.data.unframed }]}>
+                  <Photo src={build.data.photo} alt="" sizes={sizesFor(spans[i])} widths={[480, 800, 1200]} eager={i === 0} quality={45} />
+                </span>
+                {build.data.prop && !build.data.filler && <Prop name={build.data.prop} class="on-frame" />}
+              </span>
+              <span class="plate">
+                <span class="plate-name">{build.data.name}</span>
+                <Badge {build} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

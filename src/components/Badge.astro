@@ -1,0 +1,8 @@
+---
+import { badgeText, type Build } from '../lib/builds'
+import Icon from './Icon.astro'
+interface Props { build: Build }
+const { build } = Astro.props
+const icon = ({ free: 'down', freestyle: 'hands', paid: 'tag', spotted: 'eye' } as const)[build.data.kind]
+---
+<span class={`badge badge-${build.data.kind}`}><Icon name={icon} />{badgeText(build)}</span>

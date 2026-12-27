@@ -1,0 +1,10 @@
+---
+import Wall from '../../../components/Wall.astro'
+import { allBuilds, type Kind } from '../../../lib/builds'
+
+export async function getStaticPaths() {
+  const kinds = new Set((await allBuilds()).map(b => b.data.kind))
+  return [...kinds].map(kind => ({ params: { kind } }))
+}
+---
+<Wall kind={Astro.params.kind as Kind} />

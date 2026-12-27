@@ -1,0 +1,26 @@
+{
+  "name": "frameyourbricks-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check.mjs",
+    "new": "node scripts/new-build.mjs",
+    "straighten": "node scripts/straighten.mjs",
+    "review": "node scripts/review.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "node-html-parser": "^9.0.23",
+    "playwright-core": "^1.66.1"
+  }
+}

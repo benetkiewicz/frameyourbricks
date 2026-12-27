@@ -1,0 +1,74 @@
+---
+import '../styles/site.css'
+import signage from '../fonts/signage.woff2?url'
+import { SITE, ROOM_HEX } from '../lib/builds'
+
+interface Props {
+  title: string
+  description: string
+  path: string
+  room?: keyof typeof ROOM_HEX | 'plaster'
+  image?: string
+  imageAlt?: string
+  jsonLd?: object
+  noindex?: boolean
+}
+const { title, description, path, room = 'sun', image = '/og/home.jpg', imageAlt = 'Three LEGO floors from three builds stacked in one black frame', jsonLd, noindex } = Astro.props
+const url = SITE + path
+const roomHex = room === 'plaster' ? '#fff4dc' : ROOM_HEX[room]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="preload" href={signage} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content={roomHex} />
+    <meta property="og:site_name" content="Frame Your Bricks" />
+    <meta property="og:type" content={path.startsWith('/builds/') && path !== '/builds/' ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={SITE + image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class={`site-header room-${room}`}>
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.svg" width="40" height="40" alt="" />Frame Your Bricks</a>
+        <nav aria-label="Main">
+          <a href="/builds/" aria-current={path === '/builds/' ? 'page' : undefined}>Builds</a>
+          <a href="/#how-it-works">How it works</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="basement">
+      <div class="wrap">
+        <p class="sign">Basement</p>
+        <p>You have reached the bottom. The boiler is down here, and so is the small print.</p>
+        <nav aria-label="Footer">
+          <a href="/">Back to the roof</a>
+          <a href="/builds/">Builds</a>
+          <a href="/#how-it-works">How it works</a>
+        </nav>
+        <p class="legal">Frame Your Bricks is a fan project. LEGO® is a trademark of the LEGO Group, and SANNAHED is an IKEA product. Neither company sponsors, authorizes or endorses this site.</p>
+      </div>
+    </footer>
+    <div class="shaft" aria-hidden="true"><div class="cab"></div></div>
+    <script>
+      import '../lib/enhance'
+    </script>
+  </body>
+</html>

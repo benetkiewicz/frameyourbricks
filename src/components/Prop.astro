@@ -1,0 +1,43 @@
+---
+interface Props { name: 'awning' | 'owl' | 'palm' | 'brick'; class?: string; color?: string }
+const { name, class: extra, color } = Astro.props
+const viewBox = { awning: '0 0 140 56', owl: '0 0 80 104', palm: '-36 0 232 150', brick: '0 0 124 126' }[name]
+const leaves = [-78, -46, -14, 18, 50, 82]
+---
+<svg class:list={['prop', `prop-${name}`, extra]} viewBox={viewBox} aria-hidden="true" style={color && `color:${color}`}>
+  {name === 'awning' && (
+    <g stroke="#17130f" stroke-width="3" stroke-linejoin="round">
+      {[0, 1, 2, 3, 4].map(i => (
+        <path fill={i % 2 ? '#fffdf5' : '#f0392b'} d={`M${20 + i * 20} 3h20L${29.600 + i * 26.800 - 1} 38a13.400 13.400 0 0 1-26.800 0z`} />
+      ))}
+    </g>
+  )}
+  {name === 'owl' && (
+    <g stroke="#17130f" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#fffdf5" d="M16 34C16 12 26 4 40 4s24 8 24 30c8 12 10 32 2 46-5 9-14 14-26 14s-21-5-26-14c-8-14-6-34 2-46z" />
+      <path fill="none" d="M14 46c-4 14-3 26 4 36M66 46c4 14 3 26-4 36M32 58l4 4 4-4 4 4 4-4M28 70l4 4 4-4 4 4 4-4 4 4 4-4" />
+      <circle cx="30" cy="30" r="8" fill="#ffc914" /><circle cx="50" cy="30" r="8" fill="#ffc914" />
+      <path fill="#17130f" d="m36 38 4 8 4-8z" />
+      <path d="M30 30h.01M50 30h.01" stroke-width="7" />
+      <path fill="none" stroke="#ffc914" stroke-width="6" d="M32 97v3M48 97v3" />
+    </g>
+  )}
+  {name === 'palm' && (
+    <g stroke="#17130f" stroke-width="3" stroke-linejoin="round" transform="translate(80 30)">
+      {leaves.map((angle, i) => (
+        <path fill={i % 2 ? '#1f9d4d' : '#35c566'} transform={`rotate(${angle})`} d="M0 0C16 24 15 72 0 112-15 72-16 24 0 0z" />
+      ))}
+      <circle r="12" fill="#35c566" /><circle r="5" fill="#1f9d4d" />
+    </g>
+  )}
+  {name === 'brick' && (
+    <g stroke="#17130f" stroke-width="3.500" stroke-linejoin="round">
+      <path fill="currentColor" d="M2 42 57 13l65 26v52l-55 32L2 95z" />
+      <path fill="#17130f" fill-opacity=".28" d="M67 70l55-31v52l-55 32z" />
+      <path fill="none" d="M2 42l65 28 55-31M67 70v53" />
+      {[[59, 18], [90, 31], [32, 32], [64, 46]].map(([x, y]) => (
+        <path fill="currentColor" d={`M${x - 14} ${y - 6}v9a14 7 0 0 0 28 0v-9a14 7 0 0 0-28 0a14 7 0 0 0 28 0`} />
+      ))}
+    </g>
+  )}
+</svg>

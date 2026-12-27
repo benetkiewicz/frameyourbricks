@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro'
+import Badge from '../components/Badge.astro'
+import Icon from '../components/Icon.astro'
+import Lift from '../components/Lift.astro'
+import Photo from '../components/Photo.astro'
+import Prop from '../components/Prop.astro'
+import { ownBuilds, buildUrl, floorsOf, SITE } from '../lib/builds'
+import { STACK } from '../lib/stack'
+
+const own = await ownBuilds()
+// Every room adds a photo to the first load, so the home page stays at three however many builds there are.
+const tenants = own.slice(0, 3)
+const stack = STACK.map(({ slug, floor, sign }) => {
+  const build = own.find(b => b.id === slug)
+  if (!build) throw new Error(`src/lib/stack.ts names "${slug}", but there is no owner build with that folder`)
+  return { build, sign, floor: floorsOf(build)[floor] }
+})
+const cta = { free: 'Get the free plans', freestyle: 'Look around inside', paid: 'See the whole build', spotted: 'See the photo' }
+const description = 'Fan-made LEGO® builds that trim big sets down to three floors of tiny stories, a few studs deep, inside an IKEA picture frame.'
+---
+<Base
+  title="Frame Your Bricks: big LEGO® sets in small frames"
+  {description}
+  path="/"
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Frame Your Bricks', url: SITE + '/', description, inLanguage: 'en' }}
+>
+  <section class="room room-sun hero">
+    <div class="wrap">
+      <h1><span class="big">Big sets.</span> <span class="small">Small frames.</span></h1>
+      <div class="stack-place">
+        <ul class="stack">
+          {stack.map(({ build, floor, sign }) => (
+            <li class={`room-${build.data.room}`}>
+              <a href={buildUrl(build)}>
+                <span class="slice">
+                  <Photo src={build.data.photo} crop={floor.crop} alt={floor.title} sizes="(min-width: 900px) 48vw, 88vw" widths={[480, 800, 1080]} quality={50} eager />
+                </span>
+                <span class="nameplate">{sign}</span>
+              </a>
+              {build.data.prop && <Prop name={build.data.prop} />}
+            </li>
+          ))}
+        </ul>
+        <p class="dim dim-w"><span>25 × 25 cm</span></p>
+        <p class="dim dim-h"><span>4 studs deep</span></p>
+      </div>
+      <div class="hero-copy">
+        <p>I take a big LEGO® set, keep the best three scenes and rebuild them a few studs deep, so the whole thing hangs on a wall in an IKEA picture frame.</p>
+        <a class="btn" href="/builds/">See all the builds<Icon name="next" /></a>
+      </div>
+    </div>
+    <Prop name="brick" class="hero-brick" color="#f0392b" />
+    <Prop name="brick" class="hero-brick" color="#2cc0d3" />
+  </section>
+
+  {tenants.map((build, i) => (
+    <section class={`room room-${build.data.room} tenant`} aria-labelledby={`t-${build.id}`}>
+      <span class="level" aria-hidden="true">{tenants.length - i}</span>
+      <div class="wrap">
+        <Lift {build} sizes="(min-width: 900px) 84vw, 72vw" widths={[480, 800, 1200]} quality={50} />
+        <div class="tenant-copy">
+          <Badge {build} />
+          <h2 id={`t-${build.id}`}>{build.data.name}</h2>
+          <p>{build.data.summary}</p>
+          <a class="btn" href={buildUrl(build)}>{cta[build.data.kind]}<span class="sr">: {build.data.name}</span><Icon name="next" /></a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="room room-tomato how" id="how-it-works" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="how-end">MOC means “My Own Creation”. That is all the jargon you need. <a href="/builds/kind/free/">Start with a free plan</a></p>
+      <ol class="stairs">
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#ffc914" d="M14 22h70v48H14z"/><path fill="#12a5b8" d="M84 22l22-12v48L84 70z"/><path fill="#fffdf5" d="M14 22 36 10h70L84 22z"/><path fill="#f0392b" d="M26 34h26v22H26z"/></svg>
+          <h3>Pick a set</h3>
+          <p>Choose one you love but have no shelf for. Find three moments worth keeping, right down to the last coffee mug.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#ff8fc0" d="M18 6h84v18H18z"/><path fill="#ffc914" d="M18 30h84v18H18z"/><path fill="#a6d82b" d="M18 54h84v18H18z"/><path fill="#17130f" d="M10 24h100v4H10zM10 48h100v4H10zM10 72h100v4H10z"/></svg>
+          <h3>Build three floors</h3>
+          <p>Rebuild each scene a few studs deep. Stack them so every minifigure can see out of the front.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="none" d="M60 3 36 14M60 3l24 11"/><path fill="#17130f" d="M28 14h64v62H28z"/><path fill="#ff8fc0" d="M36 21h48v14H36z"/><path fill="#ffc914" d="M36 38h48v14H36z"/><path fill="#a6d82b" d="M36 55h48v14H36z"/></svg>
+          <h3>Frame it</h3>
+          <p>It goes into a 25 × 25 cm IKEA SANNAHED frame. Check the depth before you close the back, especially hats and hair.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</Base>

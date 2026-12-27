@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import Prop from '../components/Prop.astro'
+---
+<Base title="Nobody lives here | Frame Your Bricks" description="This page does not exist. Find a framed LEGO® build on the gallery wall instead." path="/404/" room="bubblegum" noindex>
+  <section class="room room-bubblegum lost">
+    <div class="wrap">
+      <div class="hang" style="--tilt:-7deg"><div class="empty-frame"><Prop name="brick" color="#ffc914" /></div></div>
+      <div>
+        <h1>Nobody lives here</h1>
+        <p>The frame is empty, so this address is wrong or the tenant has moved out. The rest of the building is full.</p>
+        <a class="btn" href="/builds/">See all the builds<Icon name="next" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
