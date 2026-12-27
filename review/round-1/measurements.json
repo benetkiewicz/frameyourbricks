@@ -1,0 +1,252 @@
+[
+  {
+    "page": "home",
+    "width": 1440,
+    "first": {
+      "html": 4610,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 269956,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 4610,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 269956,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.yuPZ_-f9_ZWiSdn.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "home",
+    "width": 390,
+    "first": {
+      "html": 4610,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 297221,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 4610,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 297221,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.yuPZ_-f9_14KXwf.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "gallery",
+    "width": 1440,
+    "first": {
+      "html": 3350,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 184208,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3350,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 184208,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.B14ykh39_ZGiDrE.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "gallery",
+    "width": 390,
+    "first": {
+      "html": 3350,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 347316,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3350,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 371797,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.B14ykh39_Z2h0c9m.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "build-free",
+    "width": 1440,
+    "first": {
+      "html": 3737,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 227209,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3737,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 227209,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.B14ykh39_1w7elh.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "build-free",
+    "width": 390,
+    "first": {
+      "html": 3737,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 276622,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3737,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 276622,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.B14ykh39_1w7elh.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "build-freestyle",
+    "width": 1440,
+    "first": {
+      "html": 3561,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 191189,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3561,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 191189,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.Bx-xwTTp_Zj5sFC.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "build-freestyle",
+    "width": 390,
+    "first": {
+      "html": 3561,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 221648,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3561,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 221648,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.Bx-xwTTp_Zj5sFC.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "build-paid",
+    "width": 1440,
+    "first": {
+      "html": 3573,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 239306,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3573,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 239306,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.yuPZ_-f9_Z2uAO2E.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  },
+  {
+    "page": "build-paid",
+    "width": 390,
+    "first": {
+      "html": 3573,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 264215,
+      "other": 0
+    },
+    "scrolled": {
+      "html": 3573,
+      "css": 4830,
+      "js": 0,
+      "fonts": 13544,
+      "images": 264215,
+      "other": 0
+    },
+    "cls": 0,
+    "lcp": "IMG photo.yuPZ_-f9_Z2uAO2E.avif",
+    "overflow": 0,
+    "small": [],
+    "problems": []
+  }
+]
