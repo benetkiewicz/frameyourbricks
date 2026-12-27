@@ -19,6 +19,7 @@ import tabs from '../../assets/guide/tabs.jpg'
 
 const own = await ownBuilds()
 const example = own.find(b => b.id === FREE_OFFER)!
+const backdrop = own.find(b => b.id === 'lunar-space-station')!
 const fullDepth = ((BUILD.depth + BUILD.wheels) / 10).toFixed(1)
 const framed = [example, ...own.filter(b => b !== example)].slice(0, 2)
 const title = 'How to Fit a LEGO® Build in an IKEA SANNAHED Frame'
@@ -121,9 +122,10 @@ const jsonLd = {
             <p>Tilt the frame a little and listen. Anything that rattles now will be lying in the basement tomorrow.</p>
           </li>
           <li>
-            <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#17130f" d="M16 10h88v60H16z"/><path fill="#2cc0d3" d="M26 20h68v40H26z"/><path fill="#fffdf5" d="M80 24a8 8 0 1 0 8 12 10 10 0 0 1-8-12z"/><path fill="#ff8fc0" d="M26 60V44h12v-8h12v10h10V32h12v16h10v-6h12v18z"/></svg>
+            <span class="backdrop"><Photo src={backdrop.data.photo} crop={[9, 20, 40, 28]} quality={70} alt="A planet with a pink ring and white stars, drawn on dark paper behind a white LEGO space station." sizes="(min-width: 900px) 26vw, 76vw" widths={[320, 480]} /></span>
             <h3>Dress the back wall</h3>
-            <p>The paper insert can stay out. Sometimes a background of your own is worth the effort: a sky, a street, a dungeon wall. It makes everything look even more impressive.</p>
+            <p>The paper insert can stay out. Dark paper and a few markers make a fine sky. My daughter drew this one for the space station, pink ring and all. A background of your own makes the whole frame more impressive.</p>
+            <a class="also" href={buildUrl(backdrop)}>See the space station</a>
           </li>
         </ol>
       </div>

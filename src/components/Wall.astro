@@ -21,7 +21,7 @@ const filters = [
 ]
 
 // Rows of uneven frames on a 12-column wall.
-const ROWS = [[7, 5], [5, 7], [6, 3, 3], [4, 5, 3]]
+const ROWS = [[7, 5], [5, 7], [5, 4, 3], [4, 5, 3]]
 const WALLS = ['pool', 'bubblegum', 'lime', 'sun']
 const rows: { room: string; items: { build: Build; span: number; index: number }[] }[] = []
 for (let next = 0; next < builds.length; ) {
