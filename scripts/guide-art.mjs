@@ -11,7 +11,7 @@ const ruler = (x, title, count, step) => `
   ${ticks(count, step, (y, i) => `<path d="M${x} ${y}h${i % 5 ? 5 : 9}" stroke="${INK}" stroke-width="${i % 5 ? 0.3 : 0.6}"/>${i % 5 ? '' : `<text x="${x + 10}" y="${y + (i === 0 ? 4.4 : i === count ? -1.6 : 1.3)}" font-size="4">${i}</text>`}`)}
   <text x="${x}" y="${TOP - 3}" font-size="4">${title}</text>`
 const side = 58
-const wall = side + FRAME.lining - BUILD.depth
+const fullDepth = BUILD.depth + BUILD.wheels
 const bottom = TOP + FRAME.inner
 
 // Centred on A4, so that US Letter, which is 18 mm shorter, cuts nothing off either.
@@ -19,14 +19,14 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="190mm" height="262mm
   ${ruler(0, `${BUILD.studsWide} studs`, BUILD.studsWide, 8)}
   ${ruler(26, `${BUILD.bricksHigh} bricks`, BUILD.bricksHigh, 9.6)}
   <rect x="${side}" y="${TOP}" width="${FRAME.lining}" height="${FRAME.inner}" fill="none" stroke="${INK}" stroke-width="1"/>
-  <rect x="${wall}" y="${bottom - BUILD.height}" width="${BUILD.depth}" height="${BUILD.height}" fill="#a6d82b" stroke="${INK}" stroke-width=".5"/>
-  ${BUILD.floors.map(({ from }) => `<path d="M${wall} ${bottom - from - 1.6}h${BUILD.depth}" stroke="${INK}" stroke-width="3.2"/>`).join('')}
+  <rect x="${side}" y="${bottom - BUILD.height}" width="${fullDepth}" height="${BUILD.height}" fill="#a6d82b" stroke="${INK}" stroke-width=".5"/>
+  ${BUILD.floors.map(({ from }) => `<path d="M${side + BUILD.wheels} ${bottom - from - 1.6}h${BUILD.depth}" stroke="${INK}" stroke-width="3.2"/>`).join('')}
   <text x="${side}" y="${TOP - 3}" font-size="4">Window</text>
   <text x="${side + FRAME.lining}" y="${TOP - 3}" text-anchor="end" font-size="4">Back</text>
-  <text transform="translate(${side + FRAME.lining + 6} ${TOP + 11}) rotate(90)" font-size="4" dominant-baseline="middle">Back of the build here</text>
-  <path d="M${side + FRAME.lining} ${TOP + 5}h5m-3 -2l-2 2 2 2" fill="none" stroke="${INK}" stroke-width=".8"/>
-  <text transform="translate(${wall + 18} ${TOP + 130}) rotate(-90)" text-anchor="middle" font-size="5">Build: ${BUILD.studsDeep} studs, ${BUILD.depth} mm</text>
-  <text transform="translate(${side + 10} ${TOP + 130}) rotate(-90)" text-anchor="middle" font-size="5">Air for hats, hair and wheels</text>
+  <text transform="translate(${side - 6} ${TOP + 11}) rotate(90)" font-size="4" dominant-baseline="middle">Front of the build here</text>
+  <path d="M${side - 9} ${TOP + 5}h8m-2 -2l2 2 -2 2" fill="none" stroke="${INK}" stroke-width=".8"/>
+  <text transform="translate(${side + fullDepth / 2 + 2} ${TOP + 138}) rotate(-90)" text-anchor="middle" font-size="4.5">My build with wheels: ${Math.round(fullDepth)} mm</text>
+  <text transform="translate(${side + (fullDepth + FRAME.lining) / 2 + 2} ${TOP + 138}) rotate(-90)" text-anchor="middle" font-size="5">Room to spare</text>
   <g transform="translate(120 ${TOP})">
     <text y="9" font-size="12" font-weight="900">Will it</text><text y="21" font-size="12" font-weight="900">fit?</text>
     <g font-size="4" font-weight="400">
@@ -35,7 +35,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="190mm" height="262mm
     <path d="M0 74h64M0 70v8M64 70v8${Array.from({ length: 7 }, (_, i) => `M${(i + 1) * 8} 72v2`).join('')}" stroke="${INK}" stroke-width=".8"/><text x="32" y="84" text-anchor="middle" font-size="4">64 mm = 8 studs</text>
     <text x="32" y="89.500" text-anchor="middle" font-size="3.400" font-weight="400">Two 2 × 4 bricks, end to end</text>
     <g font-size="4" font-weight="400">
-      ${['1. Hold your build to the rulers.', `${BUILD.studsWide} studs and ${BUILD.bricksHigh} bricks are both`, '24 cm. That size fits.', '', '2. Lay it on its side, with its back', 'on the right edge of the green box.', 'Check whatever sticks out to the left', 'and leave a little air there.', '', `My lining measured about ${FRAME.lining} mm.`, 'Check yours too.'].map((line, i) => `<text y="${104 + i * 6}">${line}</text>`).join('')}
+      ${['1. Hold your build to the rulers.', `${BUILD.studsWide} studs and ${BUILD.bricksHigh} bricks are both`, '24 cm. That size fits.', '', '2. Lay it on its side. Put the bit that', 'sticks out most on the left edge.', 'The back of your build should stay', 'inside the black outline.', '', `My lining measured about ${FRAME.lining} mm.`, 'Check yours too.'].map((line, i) => `<text y="${104 + i * 6}">${line}</text>`).join('')}
     </g>
     <text y="186" font-size="4">frameyourbricks.com</text>
     <g font-size="2.8" font-weight="400">

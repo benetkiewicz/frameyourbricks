@@ -3,6 +3,7 @@ import { statSync } from 'node:fs'
 import Base from '../../layouts/Base.astro'
 import Badge from '../../components/Badge.astro'
 import FitPlan from '../../components/FitPlan.astro'
+import GuideStep from '../../components/GuideStep.astro'
 import Hider from '../../components/Hider.astro'
 import Icon from '../../components/Icon.astro'
 import Photo from '../../components/Photo.astro'
@@ -14,6 +15,7 @@ import fitted from '../../assets/guide/fitted.jpg'
 import emptyFrame from '../../assets/guide/empty-frame.jpg'
 import frameDepth from '../../assets/guide/frame-depth.jpg'
 import buildDepth from '../../assets/guide/build-depth.jpg'
+import tabs from '../../assets/guide/tabs.jpg'
 
 const own = await ownBuilds()
 const example = own.find(b => b.id === FREE_OFFER)!
@@ -23,28 +25,6 @@ const title = 'How to Fit a LEGO® Build in an IKEA SANNAHED Frame'
 const description = 'What fits in a 25 × 25 cm IKEA SANNAHED frame: a LEGO® build 30 studs wide, 25 bricks high and 3.8 cm deep. Measurements, photos and a printable fit sheet.'
 const sheetSize = `${Math.ceil(statSync(`public${FIT_SHEET}`).size / 1e3)} KB`
 const fittedAlt = 'Three LEGO floors in a black SANNAHED frame, seen from the front: a hot-dog cart on top, a café in the middle and a pet shop below.'
-const steps = [
-  {
-    title: 'Meet the box',
-    text: `This is the black 25 × 25 cm SANNAHED, article ${FRAME.article}. From the outside it measures 27 × 27 × 6 cm. The window in front is plastic, not glass, and the paper mount only leaves a small square to look through, so it is no use in front of three floors.`,
-    photo: emptyFrame,
-    alt: 'The empty black frame lying on a table with its paper label showing: SANNAHED, 25 × 25 cm.',
-  },
-  {
-    title: 'Measure the hole, not the label',
-    text: 'IKEA tells you how deep the frame is on the outside. Your bricks live on the inside. Hook a tape measure over the edge: the black lining is about 5 cm deep. The little metal tabs along the rim hold the back in place.',
-    photo: frameDepth,
-    sticker: { text: 'About 5 cm inside', at: 'right:4%;top:23%', line: 'M75 21 35.500 24.500' },
-    alt: 'A tape measure across the open side of the frame. The lining ends at about 5 cm and the frame at about 6 cm.',
-  },
-  {
-    title: 'Now measure the bricks',
-    text: 'Saturday stands on plates four studs deep. That is 3.2 cm, and the tape agrees. Do measure the bits that stick out as well. Up on the top floor, the wheels of the hot-dog cart add about 6 mm.',
-    photo: buildDepth,
-    sticker: { text: '4 studs = 3.2 cm', at: 'right:4%;top:32%', line: 'M75 28 55.500 43.500' },
-    alt: 'The build seen from the side next to a tape measure. The bottom floor is a little over 3 cm deep.',
-  },
-]
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -101,27 +81,28 @@ const jsonLd = {
     </section>
 
     <div class="room-pool guide-steps">
-      {steps.map((step, i) => (
-        <section class={`floor floor-${i}`} aria-labelledby={`step-${i + 1}`}>
-          <div class="wrap">
-            <figure class="window">
-              <Photo src={step.photo} alt={step.alt} sizes="(min-width: 900px) 44vw, 92vw" widths={[480, 800, 1200]} />
-              {step.sticker && (
-                <>
-                  <svg class="pointer" viewBox={`0 0 100 ${(step.photo.height / step.photo.width) * 100}`} aria-hidden="true"><path d={step.sticker.line} /></svg>
-                  <span class="tag" style={step.sticker.at}>{step.sticker.text}</span>
-                </>
-              )}
-              {i === 1 && <Hider class="on-window" />}
-            </figure>
-            <div>
-              <p class="floor-sign">Step {i + 1}</p>
-              <h2 id={`step-${i + 1}`}>{step.title}</h2>
-              <p>{step.text}</p>
-            </div>
-          </div>
-        </section>
-      ))}
+      <GuideStep number={1} title="Meet the box" photo={emptyFrame} alt="The empty black frame lying on a table with its paper label showing: SANNAHED, 25 × 25 cm.">
+        This is the black 25 × 25 cm SANNAHED, article {FRAME.article}. From the outside it measures 27 × 27 × 6 cm. The window in front is plastic, not glass. The paper insert is optional, so put it aside for now.
+      </GuideStep>
+      <GuideStep
+        number={2}
+        title="Measure the hole, not the label"
+        photo={frameDepth}
+        alt="A tape measure across the open side of the frame. The lining ends at about 5 cm and the frame at about 6 cm."
+        sticker={{ text: 'About 5 cm inside', at: 'right:4%;top:23%', line: 'M75 21 35.500 24.500' }}
+      >
+        <Hider slot="hider" class="on-window" />
+        IKEA tells you how deep the frame is on the outside. Your bricks live on the inside. Hook a tape measure over the edge: the black lining is about 5 cm deep.
+      </GuideStep>
+      <GuideStep
+        number={3}
+        title="Now measure the bricks"
+        photo={buildDepth}
+        alt="The build seen from the side next to a tape measure. The bottom floor is a little over 3 cm deep."
+        sticker={{ text: '4 studs = 3.2 cm', at: 'right:4%;top:32%', line: 'M75 28 55.500 43.500' }}
+      >
+        Saturday stands on plates four studs deep. That is 3.2 cm, and the tape agrees. Do measure the bits that stick out as well. Up on the top floor, the wheels of the hot-dog cart add about 6 mm.
+      </GuideStep>
     </div>
 
     <section class="room room-tomato how" aria-labelledby="close-title">
@@ -140,13 +121,25 @@ const jsonLd = {
             <p>Tilt the frame a little and listen. Anything that rattles now will be lying in the basement tomorrow.</p>
           </li>
           <li>
-            <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#17130f" d="M16 10h88v60H16z"/><path fill="#fff4dc" d="M26 20h68v40H26z"/><path fill="#2cc0d3" d="M54 12h12v16H54zM54 52h12v16H54zM18 34h16v12H18zM86 34h16v12H86z"/></svg>
-            <h3>Tabs down</h3>
-            <p>Put the back on and bend the metal tabs over it. The frame can stand or hang. IKEA leaves the wall screws out of the box, so pick some that suit your wall.</p>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#17130f" d="M16 10h88v60H16z"/><path fill="#2cc0d3" d="M26 20h68v40H26z"/><path fill="#fffdf5" d="M80 24a8 8 0 1 0 8 12 10 10 0 0 1-8-12z"/><path fill="#ff8fc0" d="M26 60V44h12v-8h12v10h10V32h12v16h10v-6h12v18z"/></svg>
+            <h3>Dress the back wall</h3>
+            <p>The paper insert can stay out. Sometimes a background of your own is worth the effort: a sky, a street, a dungeon wall. It makes everything look even more impressive.</p>
           </li>
         </ol>
       </div>
     </section>
+
+    <div class="room-pool guide-steps">
+      <GuideStep
+        number={4}
+        title="Let the tabs do the pushing"
+        photo={tabs}
+        alt="The closed back of the frame. Metal tabs on the rim are bent over the black back panel."
+        sticker={{ text: 'Push!', at: 'right:38%;top:42%', line: 'M54 32 43.500 17.500', onDark: true }}
+      >
+        Put the back on and bend the metal tabs over it. They push the build to the front of the frame, and that is what keeps everything firm. Now stand it up or hang it. IKEA leaves the wall screws out of the box, so pick some that suit your wall.
+      </GuideStep>
+    </div>
   </article>
 
   <nav class="room room-sun next-door" aria-labelledby="next-title">

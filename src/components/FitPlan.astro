@@ -8,8 +8,9 @@ const left = (outer - BUILD.width) / 2
 const bottom = outer - edge
 const levels = BUILD.floors.map(({ from, to }, i) => ({ y: bottom - to, height: to - from, color: ['--f2', '--f1', '--f0'][i] }))
 const studs = (x: number, count: number, y: number) => Array.from({ length: count }, (_, i) => `M${x + i * 8 + 1.6} ${y}v-1.7h4.8v1.7z`).join('')
-const back = (depth + lining) / 2
-const wall = back - BUILD.depth
+const front = (depth - lining) / 2
+const wall = front + BUILD.wheels
+const back = wall + BUILD.depth
 const eaves = bottom - BUILD.roof
 const gable = BUILD.height - BUILD.roof
 ---
@@ -43,11 +44,13 @@ const gable = BUILD.height - BUILD.roof
     <figcaption><strong>From the front.</strong> Thirty studs one way and twenty-five bricks the other come out at the same 24 cm. LEGO maths is kind sometimes.</figcaption>
   </figure>
   <figure>
-    <svg viewBox="-62 -36 184 350" role="img" aria-label={`Side view: the lining of the frame is about ${lining} mm deep. The floors of the build take ${BUILD.depth} mm and a cart wheel sticks out about 6 mm more.`}>
+    <svg viewBox="-62 -36 184 350" role="img" aria-label={`Side view: the lining of the frame is about ${lining} mm deep. The floors of the build take ${BUILD.depth} mm and a cart wheel sticks out about 6 mm more. The tabs push the back and the build towards the window.`}>
       <path fill="#17130f" d={`M0 0h${depth}v${outer}H0z`} />
-      <path fill="#a9e6ee" d={`M1.5 ${edge}h${back - lining - 1.5}v${inner}h-${back - lining - 1.5}z`} />
-      <path fill="#b58a5a" d={`M${back} ${edge}h${depth - back - 1.5}v${inner}h-${depth - back - 1.5}z`} />
-      <path fill="#fffdf5" d={`M${back - lining} ${edge}h${lining}v${inner}h-${lining}z`} />
+      <path fill="#a9e6ee" d={`M1.5 ${edge}h${front - 1.5}v${inner}h-${front - 1.5}z`} />
+      <path fill="#fffdf5" d={`M${front} ${edge}h${depth - front}v${inner}h-${depth - front}z`} />
+      <path fill="#b58a5a" stroke="#17130f" stroke-width="1.500" d={`M${back} ${edge}h4v${inner}h-4z`} />
+      <path fill="#17130f" d={`M${back + 4} ${edge}h3v13h-3zM${back + 4} ${bottom - 13}h3v13h-3z`} />
+      <path fill="none" stroke="#f0392b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d={[80, 135, 190].map(y => `M68 ${y}H${back + 9}m7 -7l-7 7 7 7`).join('')} />
       {levels.map(({ y, height, color }) => (
         <g>
           <path style={`fill:var(${color})`} d={`M${wall} ${y}h${BUILD.depth}v${height}h-${BUILD.depth}z`} />
@@ -59,11 +62,11 @@ const gable = BUILD.height - BUILD.roof
       <path fill="#17130f" d={`M${wall} ${eaves}h${BUILD.depth}v3.2h-${BUILD.depth}zM${wall - BUILD.wheels} 92h${BUILD.wheels}v16h-${BUILD.wheels}z`} />
       <path fill="none" stroke="#17130f" stroke-width="2" d={`M-20 100H${wall - BUILD.wheels - 1}`} />
       <text x="-23" y="90" text-anchor="end">Wheel</text><text x="-23" y="104" text-anchor="end">+6 mm</text>
-      <text x="-8" y="22" text-anchor="end">Window</text><text x="68" y="22">Back</text>
-      <g class="measure"><path d={`M${back - lining} -12h${lining}M${back - lining} -18v12M${back} -18v12`} /><path d={`M${wall} 287h${BUILD.depth}M${wall} 281v12M${back} 281v12`} /></g>
+      <text x="-8" y="22" text-anchor="end">Window</text><text x="68" y="22">Back</text><text x="74" y="139">Push!</text>
+      <g class="measure"><path d={`M${front} -12h${lining}M${front} -18v12M${front + lining} -18v12`} /><path d={`M${wall} 287h${BUILD.depth}M${wall} 281v12M${back} 281v12`} /></g>
       <text x={depth / 2} y="-24" text-anchor="middle">About {lining / 10} cm inside</text>
       <text x={wall + BUILD.depth / 2} y="307" text-anchor="middle">{BUILD.studsDeep} studs = {BUILD.depth / 10} cm</text>
     </svg>
-    <figcaption><strong>From the side.</strong> The lining is about {lining / 10} cm deep. Four studs leave some air in front for wheels, noses and big hair.</figcaption>
+    <figcaption><strong>From the side.</strong> The tabs push the back against the bricks and the bricks towards the window. So count the wheels, the noses and the big hair too.</figcaption>
   </figure>
 </div>
