@@ -32,7 +32,7 @@ const builds = defineCollection({
         alt: z.string(),
         summary: z.string().max(200),
         floors: z
-          .array(z.strictObject({ title: z.string(), text: z.string().optional(), crop: rect.optional(), zoom: rect.optional() }))
+          .array(z.strictObject({ title: z.string(), text: z.string().optional(), crop: rect.optional() }))
           .length(3),
         pieces: z.number().int().optional(),
         steps: z.number().int().optional(),

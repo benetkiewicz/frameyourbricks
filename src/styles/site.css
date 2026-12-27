@@ -116,6 +116,10 @@ main:focus { outline: 0 }
 .badge-free { background: var(--sun) }
 .badge-freestyle { background: var(--lime) }
 .badge-paid { background: var(--bubblegum) }
+/* A badge in the colour of its wall turns white. On phones the wall belongs to the build, on wide screens to the row. */
+@media (min-width: 900px) {
+  .room.room-sun .badge-free, .room.room-lime .badge-freestyle, .room.room-bubblegum .badge-paid { background: var(--chalk) }
+}
 
 /* Crooked hanging */
 .hang { display: block; position: relative; margin-top: 52px; rotate: var(--swing, var(--tilt)); transform-origin: 50% -46px }
@@ -154,23 +158,26 @@ main:focus { outline: 0 }
   position: relative;
 }
 .lift .stop-whole { --lamp: var(--lit); --shown: visible }
-.lift:has([value=top]:checked), .lift:not(:has(:checked)):has(#ride-top:target) { --view: var(--top); --door: doors-top }
-.lift:has([value=middle]:checked), .lift:not(:has(:checked)):has(#ride-middle:target) { --view: var(--middle); --door: doors-middle }
-.lift:has([value=ground]:checked), .lift:not(:has(:checked)):has(#ride-ground:target) { --view: var(--ground); --door: doors-ground }
-.lift:has([value=whole]:checked) { --door: doors-whole }
+.lift:has([value=top]:checked), .lift:not(:has(:checked)):has(#ride-top:target) { --view: var(--top); --above: var(--top-above); --below: var(--top-below); --door: doors-top }
+.lift:has([value=middle]:checked), .lift:not(:has(:checked)):has(#ride-middle:target) { --view: var(--middle); --above: var(--middle-above); --below: var(--middle-below); --door: doors-middle }
+.lift:has([value=ground]:checked), .lift:not(:has(:checked)):has(#ride-ground:target) { --view: var(--ground); --above: var(--ground-above); --below: var(--ground-below); --door: doors-ground }
+.lift:has([value=whole]:checked), .lift:has(.ride-out:target) { --door: doors-whole }
 .lift:has(input:not([value=whole]):checked), .lift:not(:has(:checked)):has(.ride:target) { --edge: 14px; --swing: 0deg }
 .lift:has(input:not([value=whole]):checked) .stop-whole, .lift:not(:has(:checked)):has(.ride:target) .stop-whole { --lamp: var(--dark); --shown: hidden }
 .lift:has([value=top]:checked) .stop-top, .lift:not(:has(:checked)):has(#ride-top:target) .stop-top,
 .lift:has([value=middle]:checked) .stop-middle, .lift:not(:has(:checked)):has(#ride-middle:target) .stop-middle,
 .lift:has([value=ground]:checked) .stop-ground, .lift:not(:has(:checked)):has(#ride-ground:target) .stop-ground { --lamp: var(--lit); --shown: visible }
-.ride { position: absolute; top: 0 }
+.ride, .ride-out { position: absolute; top: 0; scroll-margin-top: 100px }
 .lift .photo picture { transform: var(--view) }
-.lift .photo::after { content: ''; position: absolute; inset: 0; border: 0 solid var(--ink); border-width: var(--edge) }
+.lift .photo::before { content: ''; position: absolute; z-index: 1; inset: var(--above, 0%) 0 var(--below, 0%); box-shadow: 0 0 0 100vmax #17130fd1 }
+.lift .photo::after { content: ''; position: absolute; z-index: 1; inset: 0; border: 0 solid var(--ink); border-width: var(--edge) }
 .lift.live .photo { cursor: pointer }
 .doors { display: none }
 .panel { position: relative; align-self: end; display: grid; gap: 4px; margin-bottom: -2.5px; padding: 10px 8px 14px; border: var(--line); background: #dcd8cf }
 .panel label { position: relative; display: grid; justify-items: center; align-content: start; gap: 5px; width: 84px; padding: 8px 2px; font-weight: 700; font-size: 1rem; line-height: 1.15; text-align: center; cursor: pointer }
 .panel input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.panel a { position: absolute; inset: 0 }
+.lift:has(noscript > a) input { display: none }
 .panel label:has(:focus-visible) { outline: 4px solid var(--ink); outline-offset: -2px }
 .button-light { display: block; width: 40px; height: 40px; border: var(--line); border-radius: 50%; background: var(--lamp, var(--dark)); box-shadow: 0 4px 0 var(--ink) }
 .panel label:hover .button-light { background-color: var(--sun) }
@@ -247,6 +254,7 @@ main:focus { outline: 0 }
 .hider { position: absolute; bottom: 33px; width: 40px; height: 27px; overflow: hidden; pointer-events: none }
 .hider svg { width: 40px }
 .hider.on-window { bottom: calc(100% + 16px); right: 16% }
+.hider.on-action { bottom: calc(100% + 2.5px); right: 12% }
 .hider.on-step { bottom: calc(100% + 2px); right: 22% }
 
 /* Gallery wall */
@@ -269,6 +277,12 @@ main:focus { outline: 0 }
 a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px }
 
 /* Build page */
+.flat { overflow-x: clip }
+.flat .wrap { isolation: isolate }
+.flat .scene { z-index: -1; bottom: calc(-10px - clamp(52px, 7vw, 100px)); mask-image: linear-gradient(90deg, #000 50%, #0000 58%) }
+.flat .scene-castle { scale: -1 1; mask-image: linear-gradient(90deg, #0000 45.8%, #000 0) }
+.flat .scene .dark { fill: color-mix(in srgb, var(--room), var(--ink) 10%) }
+.flat .scene .light { fill: color-mix(in srgb, var(--room), var(--chalk) 26%) }
 .flat { padding-top: clamp(8px, 2vw, 28px) }
 .flat .wrap { display: grid; grid-template: 'lift title' auto 'lift copy' 1fr / minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px clamp(32px, 3.6vw, 56px) }
 .flat-title { grid-area: title; display: grid; justify-items: start; gap: 16px }
@@ -278,7 +292,7 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
 .flat-copy { grid-area: copy; display: flex; flex-direction: column; gap: 20px }
 .set { font-weight: 700 }
 .story p + p { margin-top: .8em }
-.action { display: grid; gap: 16px; margin-top: 8px; padding: 22px 24px 24px; border: var(--line); background: var(--chalk); box-shadow: 10px 10px 0 var(--ink) }
+.action { position: relative; display: grid; gap: 16px; margin-top: 8px; padding: 22px 24px 24px; border: var(--line); background: var(--chalk); box-shadow: 10px 10px 0 var(--ink) }
 .action h2 { font-size: 1.5rem }
 .action .btn { background: var(--sun) }
 .files { border-block: 2px solid }
@@ -344,6 +358,13 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
 .basement :focus-visible { outline-color: var(--chalk) }
 .legal { font-size: 1rem }
 
+/* No room next to the frames for props to lean out. */
+@media (max-width: 1240px) {
+  .prop-palm.on-frame, .prop-awning.on-frame { left: -4% }
+  .prop-astronaut.on-frame { left: -1% }
+  .prop-plane.on-frame { right: -2% }
+}
+
 @media (max-width: 899px) {
   :root { --seam: 96px }
   .hero .wrap { grid-template: 'title' 'stack' 'copy' / minmax(0, 1fr); gap: 20px }
@@ -366,6 +387,9 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
   .captions { order: 1; padding: 9px 8px; font-size: 1.0625rem; text-align: center }
   .panel { order: 2; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0; padding: 6px 4px; border-width: 5px }
   .panel label { width: auto; font-size: 1rem }
+  :is(.room:not(.row), .wall li).room-sun .badge-free,
+  :is(.room:not(.row), .wall li).room-lime .badge-freestyle,
+  :is(.room:not(.row), .wall li).room-bubblegum .badge-paid { background: var(--chalk) }
   .tenant { padding-block: 60px 146px }
   .scene { bottom: auto; top: 26px; left: 0; width: 920px; translate: -190px 0; mask-image: linear-gradient(#000 62%, #0000 96%) }
   .tenant:nth-of-type(even) .scene { translate: -475px 0 }
@@ -375,11 +399,11 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
   .tenant:nth-of-type(n) .wrap, .floor .wrap, .floor-1 .wrap { grid-template-columns: minmax(0, 1fr) }
   .tenant:nth-of-type(n) .lift { order: 0 }
   .next-door .wrap { grid-template-columns: minmax(0, 1fr) }
-  .flat .lift { position: static }
+  .flat .lift { position: relative; top: 0 }
   .lift, .stack-place { min-width: 0 }
   .hero-brick { left: auto; right: 16px; width: 58px }
   .hero-brick + .hero-brick { display: none }
-  .prop-palm.on-frame, .prop-awning.on-frame { left: -4% }
+  .flat .scene:nth-child(n) { grid-area: lift; bottom: auto; top: 0; left: -18px; mask-image: linear-gradient(#000 50%, #0000 90%) }
   .brand { font-size: .86rem; gap: 8px }
   .brand img { width: 36px }
   .site-header nav { gap: 0 }
@@ -417,7 +441,7 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
 @media (prefers-reduced-motion: no-preference) {
   .hang { transition: rotate .9s var(--spring) }
   a:hover > .hang, a:focus-visible > .hang, .lift .hang:hover { rotate: 0deg }
-  .doors { display: block; position: absolute; inset: 0 }
+  .doors { display: block; position: absolute; z-index: 1; inset: 0 }
   .doors::before, .doors::after {
     content: '';
     position: absolute;
@@ -432,6 +456,7 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
   .lift.live.parked { --door: none }
   /* The view changes while the doors are shut. */
   .lift .photo picture { transition: transform 0s .26s }
+  .lift .photo::before { transition: inset 0s .26s }
   .lift .photo::after { transition: border-width 0s .26s }
   @keyframes doors-top { 42%, 56% { transform: none } }
   @keyframes doors-middle { 42%, 56% { transform: none } }

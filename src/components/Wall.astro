@@ -31,6 +31,7 @@ for (let next = 0; next < builds.length; ) {
   rows.push({ room: WALLS[rows.length % WALLS.length], items })
   next += pattern.length
 }
+const hidingPlace = ['12%', '38%', '61%', '24%', '74%'][filters.findIndex(f => f.current)]
 const sizesFor = (span: number) => `(min-width: 900px) ${Math.round(span * 6.7)}vw, 76vw`
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -50,7 +51,7 @@ const description = kind ? `${intro} LEGO® builds a few studs deep, in 25 × 25
         {filters.map(f => <a href={f.href} aria-current={f.current ? 'page' : undefined}>{f.label} <span class="count">{f.count}</span></a>)}
       </nav>
     </div>
-    <Hider style="right:12%" />
+    <Hider style={`right:${hidingPlace}`} />
   </section>
   <div class="wall">
     {rows.map(row => (

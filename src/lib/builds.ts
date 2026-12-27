@@ -30,20 +30,26 @@ export const badgeText = ({ data }: Build) =>
 
 export function floorsOf(build: Build) {
   return build.data.floors.map((floor, i) => {
-    const crop = floor.crop ?? NEAT_THIRDS[i]
-    return { ...floor, crop, zoom: floor.zoom ?? crop, level: FLOORS[i], key: FLOORS[i].toLowerCase() }
+    return { ...floor, crop: floor.crop ?? NEAT_THIRDS[i], level: FLOORS[i], key: FLOORS[i].toLowerCase() }
   })
 }
 
-/** CSS transform that makes a square photo show `rect` as large as possible without revealing its edges. */
-export function zoomTo([x, y, w, h]: Rect) {
+/** CSS variables for one lift stop: a transform that fits the floor to a square photo, and where the floor then starts and ends. */
+export function stopStyle(key: string, [x, y, w, h]: Rect) {
   const scale = Math.min(100 / w, 100 / h)
   const shift = (start: number, size: number) => Math.min(0, Math.max(100 - 100 * scale, 50 - scale * (start + size / 2)))
-  return `translate(${shift(x, w).toFixed(2)}%, ${shift(y, h).toFixed(2)}%) scale(${scale.toFixed(3)})`
+  const from = shift(y, h) + scale * y
+  return [
+    `--${key}:translate(${shift(x, w).toFixed(2)}%, ${shift(y, h).toFixed(2)}%) scale(${scale.toFixed(3)})`,
+    `--${key}-above:${from.toFixed(2)}%`,
+    `--${key}-below:${(100 - from - scale * h).toFixed(2)}%`,
+  ].join(';')
 }
 
-const TILTS = [-2.2, 1.8, -1.4, 2.6, -2.8, 1.2, -1.8, 2.2]
-export const tiltOf = (build: Build) => TILTS[[...build.id].reduce((sum, c) => sum + c.charCodeAt(0), 0) % TILTS.length]
+// Looks random, but a build always gets the same answer.
+const pick = <T,>(build: Build, options: readonly T[]) => options[[...build.id].reduce((sum, c) => sum + c.charCodeAt(0), 0) % options.length]
+export const tiltOf = (build: Build) => pick(build, [-2.2, 1.8, -1.4, 2.6, -2.8, 1.2, -1.8, 2.2])
+export const hidingPlaceOf = (build: Build) => pick(build, ['top-window', 'front-door', 'action-box', 'next-door', 'ground-window'] as const)
 
 export function filesOf(build: Build) {
   return build.data.files.map(({ file, label }) => {

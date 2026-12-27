@@ -13,15 +13,12 @@ floors:
   - title: A camera crew at reception
     text: Nobody looks at the camera. Everybody looks at the camera.
     crop: [6, 6, 88, 27.5]
-    zoom: [8, 8, 42, 25.5]
   - title: An interruption in the meeting room
     text: This could have been an email.
     crop: [6, 33, 88, 30]
-    zoom: [52, 33, 40, 30]
   - title: A very busy day at the copier
     text: It is jammed. It has always been jammed.
     crop: [6, 63, 88, 30]
-    zoom: [56, 64, 36, 28.5]
 photos:
   - src: ./beside-the-set.jpg
     alt: The finished frame standing next to the box of the original set.

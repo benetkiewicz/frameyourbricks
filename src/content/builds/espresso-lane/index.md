@@ -14,15 +14,12 @@ floors:
   - title: The rooftop garden
     text: Pot plants, a chimney and the quietest spot on the street.
     crop: [2, 1, 96, 38]
-    zoom: [46, 1, 52, 38]
   - title: Shutters and balconies
     text: Yellow on one side, brick on the other, and flowers on every railing.
     crop: [2, 38.5, 96, 28.5]
-    zoom: [2, 38.5, 44, 28.5]
   - title: The shop window and street café
     text: Two chairs outside, one cat inside, and a door that is always open.
     crop: [2, 67, 96, 31]
-    zoom: [45, 67, 40, 31]
 pieces: 394
 steps: 46
 files:

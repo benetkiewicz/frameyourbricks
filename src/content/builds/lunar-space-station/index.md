@@ -13,15 +13,12 @@ floors:
   - title: A snack with the station robot
     text: The robot does not eat. The robot likes to be asked.
     crop: [20, 5, 72, 35]
-    zoom: [24, 11, 42, 29]
   - title: A quick trip outside the airlock
     text: Back in five minutes. Please do not lock the door.
     crop: [20, 37, 72, 26]
-    zoom: [19, 38, 40, 27]
   - title: Off duty in the sleeping pod
     text: No up, no down, no alarm clock.
     crop: [20, 58, 72, 26]
-    zoom: [56, 59, 34, 25]
 photos:
   - src: ./beside-the-set.jpg
     alt: The finished frame leaning against the box of the original set on a grey sofa.

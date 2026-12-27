@@ -13,15 +13,12 @@ floors:
   - title: The hot-dog stand
     text: The cart has parked right by the tram stop. The lights say go, the smell says stay for one more.
     crop: [5.6, 8.1, 88.9, 32]
-    zoom: [53, 11.5, 42, 29]
   - title: Coffee and a croissant for one
     text: He waves at everybody. Nobody is quite sure whether he is saying hello or ordering another cup.
     crop: [5.6, 39.6, 88.9, 28]
-    zoom: [53.5, 39.6, 41, 28]
   - title: A new friend at the pet shop
     text: She came in for fish food. The cat on the counter has other plans, and very large eyes.
     crop: [5.6, 66.4, 88.9, 30.2]
-    zoom: [19, 66.4, 36, 30.2]
 pieces: 553
 steps: 58
 files:

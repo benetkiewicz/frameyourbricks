@@ -62,19 +62,19 @@ the build stops and tells you which file and which field.
 | `name`, `kind`, `alt`, `summary` | yes | `alt` describes the photo, `summary` is at most 200 characters |
 | `photo` | yes | Square photo in the same folder |
 | `room` | yes | Wall colour: `pool`, `bubblegum`, `lime` or `sun` |
-| `floors` | yes | Exactly three, top to ground: `title`, and optionally `text`, `crop`, `zoom` |
+| `floors` | yes | Exactly three, top to ground: `title`, and optionally `text`, `crop` |
 | `order` | no | Lowest first |
 | `set` | no | `{ name, number }` of the original set |
 | `designer`, `buy` | paid | `{ name, url }` and `{ store, url, mocId }` |
 | `pieces`, `steps`, `files`, `note` | no | Shown in the action box. File sizes are read from disk |
 | `photos` | no | More pictures: `src`, `alt`, and optionally `caption`, `credit` |
 | `prop` | no | Decoration on the frame: `awning`, `owl`, `palm`, `brick`, `mug`, `astronaut`, `duck` or `plane` |
-| `scene` | no | Wall drawing on the home page: `street`, `castle` or `harbour`. Without it the wall stays plain |
+| `scene` | no | Wall drawing behind the frame: `street`, `castle` or `harbour`. Without it the wall stays plain |
 | `unframed` | no | `true` draws a frame around a picture that has none |
 | `filler` | no | `true` marks a placeholder: listed in the gallery, never on the home page |
 
-A crop is `[left, top, width, height]` in percent of the photo. `crop` is the wide strip in "floor by floor". `zoom` is
-the smaller, squarer area the lift buttons show; without it they show `crop`. Without either, a floor is a neat third.
+A crop is `[left, top, width, height]` in percent of the photo. Make it as wide as the floor: "floor by floor" shows it as
+a strip, and the lift fits it to the frame and dims the other floors. Without a crop, a floor is a neat third.
 
 ### Remove the filler builds
 
@@ -85,6 +85,14 @@ filter disappears by itself.
 ### Change the big frame on the home page
 
 `src/lib/stack.ts` says which floor of which build goes where.
+
+## Before launch
+
+- [ ] Try the lift in Safari, in Firefox and on a real phone. So far it has only been tested in Chromium.
+- [ ] Credit or replace the four spotted photos (The Office, Central Perk, Lunar Space Station, and Joey & Chandler's
+      Apartment, all marked `filler: true`). Nobody has given permission to use them yet.
+- [ ] Rename the branch `revamp` to `main`.
+- [ ] Connect the repository to Vercel and add the domain. The steps are below.
 
 ## Put it on Vercel
 

@@ -7,7 +7,8 @@ import Hider from '../../components/Hider.astro'
 import Icon from '../../components/Icon.astro'
 import Lift from '../../components/Lift.astro'
 import Photo from '../../components/Photo.astro'
-import { allBuilds, buildUrl, floorsOf, tiltOf, SITE, type Build } from '../../lib/builds'
+import Scene from '../../components/Scene.astro'
+import { allBuilds, buildUrl, floorsOf, hidingPlaceOf, tiltOf, SITE, type Build } from '../../lib/builds'
 
 export async function getStaticPaths() {
   const builds = await allBuilds()
@@ -20,8 +21,9 @@ export async function getStaticPaths() {
 interface Props { build: Build; neighbours: Build[] }
 const { build, neighbours } = Astro.props
 const { data } = build
-// The lift enlarges this file almost three times, so ask for more pixels than the resting size needs.
-const LIFT_SIZES = '(min-width: 900px) 1600px, 120vw'
+// Slightly more than the resting size, because the lift enlarges a floor to the full width of the frame.
+const LIFT_SIZES = '(min-width: 900px) 52vw, 102vw'
+const hiding = hidingPlaceOf(build)
 const { Content } = await render(build)
 const floors = floorsOf(build)
 const path = buildUrl(build)
@@ -44,6 +46,7 @@ const jsonLd = {
   <article>
     <section class={`room room-${data.room} flat`}>
       <div class="wrap">
+        {data.scene && <Scene name={data.scene} />}
         <header class="flat-title">
           <a class="up" href="/builds/"><Icon name="back" />All builds</a>
           <Badge {build} />
@@ -53,9 +56,10 @@ const jsonLd = {
         <div class="flat-copy">
           {data.set && <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}</p>}
           <div class="story"><Content /></div>
-          <ActionBox {build} />
+          <ActionBox {build}>{hiding === 'action-box' && <Hider class="on-action" />}</ActionBox>
         </div>
       </div>
+      {hiding === 'front-door' && <Hider style="left:9%" />}
     </section>
 
     <section class={`floors room-${data.room}`} id="floors" aria-label="Floor by floor">
@@ -64,7 +68,8 @@ const jsonLd = {
           <div class="wrap">
             <a class="window" href={`#ride-${floor.key}`} data-ride={floor.key} aria-label={`Take the lift to the ${floor.level.toLowerCase()} floor`}>
               <Photo src={data.photo} crop={floor.crop} alt="" sizes="(min-width: 900px) 58vw, 92vw" widths={[480, 800, 1200]} />
-              {i === 1 && <Hider class="on-window" />}
+              {(i === 0 && hiding === 'top-window') && <Hider class="on-window" />}
+              {(i === 2 && hiding === 'ground-window') && <Hider class="on-window" style="right:64%" />}
             </a>
             <div>
               <p class="floor-sign">{floor.level} floor</p>
@@ -120,5 +125,6 @@ const jsonLd = {
         ))}
       </ul>
     </div>
+    {hiding === 'next-door' && <Hider style="left:30%" />}
   </nav>
 </Base>

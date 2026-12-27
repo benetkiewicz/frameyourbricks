@@ -63,7 +63,7 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
     <section class={`room room-${build.data.room} tenant`} aria-labelledby={`t-${build.id}`}>
       {build.data.scene && <Scene name={build.data.scene} />}
       <div class="wrap">
-        <Lift {build} sizes="(min-width: 900px) 84vw, 72vw" widths={[480, 800, 1200]} quality={50} />
+        <Lift {build} sizes="(min-width: 900px) 42vw, 72vw" widths={[480, 800, 1200]} quality={50} />
         <div class="tenant-copy">
           <Badge {build} />
           <h2 id={`t-${build.id}`}>{build.data.name}</h2>

@@ -1,16 +1,17 @@
 ---
-import { floorsOf, tiltOf, zoomTo, type Build } from '../lib/builds'
+import { floorsOf, stopStyle, tiltOf, type Build } from '../lib/builds'
 import Photo from './Photo.astro'
 import Prop from './Prop.astro'
 
 interface Props { build: Build; linkable?: boolean; sizes: string; widths: number[]; eager?: boolean; quality?: number }
 const { build, linkable = false, sizes, widths, eager, quality } = Astro.props
 const floors = floorsOf(build)
-const zooms = floors.map(f => `--${f.key}:${zoomTo(f.zoom)}`).join(';')
+const zooms = floors.map(f => stopStyle(f.key, f.crop)).join(';')
 ---
-{/* No button starts out checked: only then can a #ride-… link pick the floor without JavaScript. */}
+{/* Without JavaScript a checked button would block every later #ride-… link, so on linkable lifts the buttons are links then. */}
 <div class="lift" style={`${zooms};--tilt:${tiltOf(build)}deg`} data-lift>
   {linkable && floors.map(f => <span class="ride" id={`ride-${f.key}`}></span>)}
+  {linkable && <span class="ride-out" id="ride-whole"></span>}
   <div class="hang">
     <div class:list={['photo', { unframed: build.data.unframed }]}>
       <Photo src={build.data.photo} alt={build.data.alt} {sizes} {widths} {eager} {quality} />
@@ -24,11 +25,13 @@ const zooms = floors.map(f => `--${f.key}:${zoomTo(f.zoom)}`).join(';')
       <label class={`stop-${f.key}`}>
         <input type="radio" name={`lift-${build.id}`} value={f.key} />
         <span class="button-light" aria-hidden="true"></span>{f.level}<span class="sr">: {f.title}</span>
+        {linkable && <noscript><a href={`#ride-${f.key}`} aria-label={`${f.level}: ${f.title}`}></a></noscript>}
       </label>
     ))}
     <label class="stop-whole">
       <input type="radio" name={`lift-${build.id}`} value="whole" />
       <span class="button-light" aria-hidden="true"></span>Whole frame
+      {linkable && <noscript><a href="#ride-whole" aria-label="Whole frame"></a></noscript>}
     </label>
   </fieldset>
   <div class="captions" aria-hidden="true">

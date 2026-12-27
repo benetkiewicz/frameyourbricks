@@ -18,15 +18,12 @@ floors:
   - title: Rooms at José’s Inn
     text: "The parrot runs the front desk. The view is lovely, the treasure chest is not for guests, and the gentleman in the cell has been waiting for his key since forever."
     crop: [7.5, 11.3, 85, 34]
-    zoom: [56, 12, 36.5, 33]
   - title: The bar is open
     text: "Knock first. The barman in the striped shirt keeps his moustache waxed and his pistol handy, and he does not do tabs."
-    crop: [7, 45, 86, 22.5]
-    zoom: [55, 44.5, 38, 23.5]
+    crop: [7, 45, 86, 25.5]
   - title: Low tide, loose cannon
     text: "The cannon points at the neighbours, the flag tells them why, and the skeleton at the waterline has the best seat in the bay."
     crop: [7.5, 66.4, 85, 27]
-    zoom: [22.5, 67.5, 37, 26]
 ---
 The ship is wrecked, so the crew has moved into a picture frame. There is an inn upstairs, a cannon on the beach, and one tenant behind bars who stopped complaining years ago.
 
