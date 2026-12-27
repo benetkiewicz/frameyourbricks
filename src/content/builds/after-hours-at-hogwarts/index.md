@@ -13,6 +13,9 @@ plans:
 photo: ./photo.jpg
 alt: "Black shadow-box frame with a sand-coloured LEGO castle: a potions tower, a study room, a potions bench, and a brick archway with a ghost under it."
 summary: "Lights out was an hour ago and nobody has noticed. The potions master is glowering in his tower, two students are practising with their wands, and a ghost is running off with a diary."
+search:
+  title: "LEGO® Hogwarts in a Photo Frame – MOC-37493 by beewiks"
+  description: "A LEGO® Harry Potter castle inside a picture frame, designed by beewiks. See my build of MOC-37493 floor by floor and find the plans on Rebrickable."
 floors:
   - title: The tower that disapproves
     text: The potions master guards his bottles and points at whoever just knocked. Next door a ghost hovers over his writing desk, and the owl on the roof has seen it all before.

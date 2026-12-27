@@ -4,3 +4,6 @@ export const STACK = [
   { slug: 'saturday-at-espresso-lane', floor: 1, sign: 'Saturday' },
   { slug: 'after-hours-at-hogwarts', floor: 2, sign: 'Hogwarts' },
 ]
+
+/** The free build that the home page buttons and search description offer. */
+export const FREE_OFFER = 'saturday-at-espresso-lane'

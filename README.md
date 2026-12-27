@@ -71,6 +71,8 @@ yet, because it is not known.
 | Field | Required | Meaning |
 |---|---|---|
 | `name`, `kind`, `alt`, `summary` | yes | `alt` describes the photo, `summary` is at most 200 characters |
+| `search` | no | `{ title, description }` for search results and shared links, at most 60 and 165 characters. Lead with the set number and what the visitor gets. Without it they are made from `name` and `summary` |
+| `intro` | no | One practical sentence under the name, at most 140 characters. Without it the page names the `set` |
 | `photo` | yes | Square photo in the same folder |
 | `room` | yes | Wall colour: `pool`, `bubblegum`, `lime` or `sun` |
 | `floors` | yes | Exactly three, top to ground: `title`, and optionally `text`, `crop` |
@@ -93,9 +95,9 @@ a strip, and the lift fits it to the frame and dims the other floors. Without a 
 Only Espresso Lane is still marked `filler: true`. Delete its folder in `src/content/builds/` and
 `public/downloads/espresso-lane/`, then push. An empty filter disappears by itself.
 
-### Change the big frame on the home page
+### Change the big frame or the free offer on the home page
 
-`src/lib/stack.ts` says which floor of which build goes where.
+`src/lib/stack.ts` says which floor of which build goes where, and which free build the main button offers.
 
 ## Still to do
 

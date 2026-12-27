@@ -10,6 +10,9 @@ set: { name: Townhouse Pet Shop & Café, number: "31097" }
 photo: ./photo.png
 alt: "Computer render of a three-storey LEGO street front with a chimney, a yellow balcony, red shutters and a striped shop awning."
 summary: "The street view of Espresso Lane. A striped shop awning, red shutters and a tiny cat in the window fit into a streetscape just four studs deep."
+search:
+  title: "LEGO® Street Front for a Frame – Free Studio Model"
+  description: "A digital LEGO® street front, four studs deep, drawn with the bricks of set 31097. Free Studio and LDraw models and a parts list. Not yet tested in a real frame."
 floors:
   - title: The rooftop garden
     text: Pot plants, a chimney and the quietest spot on the street.

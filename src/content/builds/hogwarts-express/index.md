@@ -13,6 +13,9 @@ plans:
 photo: ./photo.jpg
 alt: "Black shadow-box frame with a red LEGO steam engine on top, a train carriage with a snack trolley and two passengers in the middle, and a station platform below."
 summary: "The engine is ready, the snack trolley is on its rounds and platform nine is busy. The passenger in the black cloak does not seem to have a ticket."
+search:
+  title: "LEGO® 75955 Hogwarts Express in a Photo Frame"
+  description: "LEGO® 75955 Hogwarts Express rebuilt in a picture frame: engine, carriage and platform. See my build of MOC-41991 by beewiks and find the plans on Rebrickable."
 floors:
   - title: Engine 5972, ready to go
     text: A red locomotive called Hogwarts Castle takes up the whole top floor. The Dementor by the front wheels says it is only here to see somebody off.

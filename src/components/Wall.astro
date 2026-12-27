@@ -39,8 +39,8 @@ const jsonLd = {
   name: heading,
   itemListElement: builds.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.data.name, url: SITE + buildUrl(b) })),
 }
-const title = kind ? `${heading}: framed LEGO® builds | Frame Your Bricks` : 'All framed LEGO® builds | Frame Your Bricks'
-const description = kind ? `${intro} LEGO® builds a few studs deep, in 25 × 25 cm frames.` : 'Browse every framed LEGO® build: free plans, freestyle builds, and designs by other builders with a link to their plans.'
+const title = kind ? `${heading}: framed LEGO® builds | Frame Your Bricks` : 'Framed LEGO® Builds – Free Instructions & Display Ideas'
+const description = kind ? `${intro} LEGO® builds a few studs deep, in 25 × 25 cm frames.` : 'LEGO® display ideas for a 25 × 25 cm picture frame: free instructions, freestyle builds, and designs by other builders with a link to their plans.'
 ---
 <Base {title} {description} {path} room="plaster" {jsonLd}>
   <section class="room room-plaster gallery">

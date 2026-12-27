@@ -9,6 +9,9 @@ set: { name: Harry Potter Advent Calendar, number: "75981" }
 photo: ./photo.jpg
 alt: "Black shadow-box frame with three grey shelves on a green LEGO wall: ball guests by a fireplace on top, Harry and Hermione dressed up in the middle, and a tiny carriage, castle and ship below."
 summary: "An advent calendar without the doors. There is a party on the top shelf, a golden egg on the sofa, and a very small carriage parked near a very small castle."
+search:
+  title: "LEGO® 75981 Advent Calendar in a Photo Frame"
+  description: "A display idea for the LEGO® 75981 Harry Potter Advent Calendar: three shelves of minifigures and tiny builds in a picture frame. Freestyle, no plans."
 floors:
   - title: Dressed up, nobody dancing
     text: The gramophone is ready, the poster is up and the stocking hangs on the chimney. Somebody still has to go first.
