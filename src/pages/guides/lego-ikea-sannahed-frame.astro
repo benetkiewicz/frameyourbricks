@@ -1,0 +1,171 @@
+---
+import { statSync } from 'node:fs'
+import Base from '../../layouts/Base.astro'
+import Badge from '../../components/Badge.astro'
+import FitPlan from '../../components/FitPlan.astro'
+import Hider from '../../components/Hider.astro'
+import Icon from '../../components/Icon.astro'
+import Photo from '../../components/Photo.astro'
+import Prop from '../../components/Prop.astro'
+import { ownBuilds, buildUrl, tiltOf, SITE } from '../../lib/builds'
+import { BUILD, FIT_SHEET, FRAME, GUIDE_URL } from '../../lib/frame'
+import { FREE_OFFER } from '../../lib/stack'
+import fitted from '../../assets/guide/fitted.jpg'
+import emptyFrame from '../../assets/guide/empty-frame.jpg'
+import frameDepth from '../../assets/guide/frame-depth.jpg'
+import buildDepth from '../../assets/guide/build-depth.jpg'
+
+const own = await ownBuilds()
+const example = own.find(b => b.id === FREE_OFFER)!
+const fullDepth = ((BUILD.depth + BUILD.wheels) / 10).toFixed(1)
+const framed = [example, ...own.filter(b => b !== example)].slice(0, 2)
+const title = 'How to Fit a LEGO® Build in an IKEA SANNAHED Frame'
+const description = 'What fits in a 25 × 25 cm IKEA SANNAHED frame: a LEGO® build 30 studs wide, 25 bricks high and 3.8 cm deep. Measurements, photos and a printable fit sheet.'
+const sheetSize = `${Math.ceil(statSync(`public${FIT_SHEET}`).size / 1e3)} KB`
+const fittedAlt = 'Three LEGO floors in a black SANNAHED frame, seen from the front: a hot-dog cart on top, a café in the middle and a pet shop below.'
+const steps = [
+  {
+    title: 'Meet the box',
+    text: `This is the black 25 × 25 cm SANNAHED, article ${FRAME.article}. From the outside it measures 27 × 27 × 6 cm. The window in front is plastic, not glass, and the paper mount only leaves a small square to look through, so it is no use in front of three floors.`,
+    photo: emptyFrame,
+    alt: 'The empty black frame lying on a table with its paper label showing: SANNAHED, 25 × 25 cm.',
+  },
+  {
+    title: 'Measure the hole, not the label',
+    text: 'IKEA tells you how deep the frame is on the outside. Your bricks live on the inside. Hook a tape measure over the edge: the black lining is about 5 cm deep. The little metal tabs along the rim hold the back in place.',
+    photo: frameDepth,
+    sticker: { text: 'About 5 cm inside', at: 'right:4%;top:23%', line: 'M75 21 35.500 24.500' },
+    alt: 'A tape measure across the open side of the frame. The lining ends at about 5 cm and the frame at about 6 cm.',
+  },
+  {
+    title: 'Now measure the bricks',
+    text: 'Saturday stands on plates four studs deep. That is 3.2 cm, and the tape agrees. Do measure the bits that stick out as well. Up on the top floor, the wheels of the hot-dog cart add about 6 mm.',
+    photo: buildDepth,
+    sticker: { text: '4 studs = 3.2 cm', at: 'right:4%;top:32%', line: 'M75 28 55.500 43.500' },
+    alt: 'The build seen from the side next to a tape measure. The bottom floor is a little over 3 cm deep.',
+  },
+]
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  url: SITE + GUIDE_URL,
+  image: SITE + fitted.src,
+  inLanguage: 'en',
+  publisher: { '@type': 'Organization', name: 'Frame Your Bricks', url: SITE + '/' },
+}
+---
+<Base {title} {description} path={GUIDE_URL} room="lime" image="/og/sannahed-guide.jpg" imageAlt={fittedAlt} {jsonLd} article>
+  <article>
+    <section class="room room-lime flat guide">
+      <div class="wrap">
+        <header class="flat-title">
+          <span class="badge">Frame guide</span>
+          <h1>Will it fit?</h1>
+          <p class="set">How to get a LEGO® build into a <span class="nowrap">25 × 25 cm</span> IKEA SANNAHED frame, and still close the back.</p>
+          <div class="shortcut">
+            <p>{BUILD.studsWide} studs wide · {BUILD.bricksHigh} bricks high · {fullDepth} cm deep</p>
+            <a href="#answer-title"><Icon name="down" />Go to the printable fit sheet</a>
+          </div>
+        </header>
+        <div class="lift guide-photo" style="--tilt:-1.6deg">
+          <div class="hang">
+            <div class="photo"><Photo src={fitted} alt={fittedAlt} sizes="(min-width: 900px) 58vw, 92vw" widths={[480, 800, 1200, 1600]} eager /></div>
+            <Prop name="tape" class="on-frame" />
+          </div>
+        </div>
+        <div class="flat-copy">
+          <section class="action" aria-labelledby="answer-title">
+            <h2 id="answer-title">What fits in mine</h2>
+            <dl class="facts">
+              <div><dt>studs wide</dt><dd>{BUILD.studsWide}</dd></div>
+              <div><dt>bricks high</dt><dd>{BUILD.bricksHigh}</dd></div>
+              <div><dt>studs deep</dt><dd>{BUILD.studsDeep}</dd></div>
+            </dl>
+            <p>That is {example.data.name}: <span class="nowrap">{BUILD.width / 10} × {BUILD.height / 10} cm</span>, and about {fullDepth} cm deep with the wheels of the hot-dog cart.</p>
+            <a class="btn" href={FIT_SHEET} download><Icon name="down" /><span>Print the fit sheet <small>PDF, {sheetSize}</small></span></a>
+            <p class="note">Life-size rulers in studs and bricks. Hold your build against the paper before you hold it against the frame.</p>
+            <a class="also" href={buildUrl(example)}>Get the free Saturday instructions</a>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="room room-plaster blueprint" aria-labelledby="plan-title">
+      <div class="wrap">
+        <h2 id="plan-title">The floor plan</h2>
+        <p class="lead">A stud is 8 mm, a brick is 9.6 mm high and a plate 3.2 mm. IKEA counts in centimetres. This is where they meet.</p>
+        <FitPlan />
+      </div>
+    </section>
+
+    <div class="room-pool guide-steps">
+      {steps.map((step, i) => (
+        <section class={`floor floor-${i}`} aria-labelledby={`step-${i + 1}`}>
+          <div class="wrap">
+            <figure class="window">
+              <Photo src={step.photo} alt={step.alt} sizes="(min-width: 900px) 44vw, 92vw" widths={[480, 800, 1200]} />
+              {step.sticker && (
+                <>
+                  <svg class="pointer" viewBox={`0 0 100 ${(step.photo.height / step.photo.width) * 100}`} aria-hidden="true"><path d={step.sticker.line} /></svg>
+                  <span class="tag" style={step.sticker.at}>{step.sticker.text}</span>
+                </>
+              )}
+              {i === 1 && <Hider class="on-window" />}
+            </figure>
+            <div>
+              <p class="floor-sign">Step {i + 1}</p>
+              <h2 id={`step-${i + 1}`}>{step.title}</h2>
+              <p>{step.text}</p>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="room room-tomato how" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 id="close-title">Before you close the back</h2>
+        <p class="how-end">Never force it. If the back will not lie flat, something in there is too deep.</p>
+        <ol class="stairs">
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#ffc914" d="M44 34h32q6 0 6 6v26q0 6-6 6H44q-6 0-6-6V40q0-6 6-6z"/><path fill="#f0392b" d="M34 36q0-26 26-26t26 26h18v7H34z"/><path fill="none" stroke-linecap="round" d="M52 52h.01M68 52h.01M52 60q8 7 16 0"/></svg>
+            <h3>Hats and hair</h3>
+            <p>Look along the front from the side. Hats, hair, leaves and wheels all want to be the first to touch the window.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g transform="rotate(-9 60 42)"><path fill="#17130f" d="M32 14h56v56H32z"/><path fill="#ff8fc0" d="M40 22h40v11H40z"/><path fill="#ffc914" d="M40 37h40v11H40z"/><path fill="#a6d82b" d="M40 52h40v11H40z"/></g><path fill="none" stroke-linecap="round" d="M14 28q-8 14 0 28M106 28q8 14 0 28"/></svg>
+            <h3>The wobble test</h3>
+            <p>Tilt the frame a little and listen. Anything that rattles now will be lying in the basement tomorrow.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#17130f" d="M16 10h88v60H16z"/><path fill="#fff4dc" d="M26 20h68v40H26z"/><path fill="#2cc0d3" d="M54 12h12v16H54zM54 52h12v16H54zM18 34h16v12H18zM86 34h16v12H86z"/></svg>
+            <h3>Tabs down</h3>
+            <p>Put the back on and bend the metal tabs over it. The frame can stand or hang. IKEA leaves the wall screws out of the box, so pick some that suit your wall.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </article>
+
+  <nav class="room room-sun next-door" aria-labelledby="next-title">
+    <div class="wrap">
+      <div>
+        <h2 id="next-title">These ones fit</h2>
+        <a class="btn" href={buildUrl(example)}>Get the free LEGO {example.data.set!.number} instructions<Icon name="next" /></a>
+        <a class="also" href="/builds/">See all the builds</a>
+      </div>
+      <ul>
+        {framed.map(b => (
+          <li class={`room-${b.data.room}`} style={`--tilt:${tiltOf(b)}deg`}>
+            <a href={buildUrl(b)}>
+              <span class="hang"><span class="photo"><Photo src={b.data.photo} alt="" sizes="(min-width: 900px) 22vw, 42vw" widths={[320, 480, 640]} quality={45} /></span></span>
+              <span class="plate"><span class="plate-name">{b.data.name}</span><Badge build={b} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</Base>

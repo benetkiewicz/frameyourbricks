@@ -1,0 +1,69 @@
+---
+// Both drawings are in millimetres, so every number here can be checked against the frame and the Studio model.
+import { BUILD, FRAME } from '../lib/frame'
+
+const { outer, inner, depth, lining } = FRAME
+const edge = (outer - inner) / 2
+const left = (outer - BUILD.width) / 2
+const bottom = outer - edge
+const levels = BUILD.floors.map(({ from, to }, i) => ({ y: bottom - to, height: to - from, color: ['--f2', '--f1', '--f0'][i] }))
+const studs = (x: number, count: number, y: number) => Array.from({ length: count }, (_, i) => `M${x + i * 8 + 1.6} ${y}v-1.7h4.8v1.7z`).join('')
+const back = (depth + lining) / 2
+const wall = back - BUILD.depth
+const eaves = bottom - BUILD.roof
+const gable = BUILD.height - BUILD.roof
+---
+<div class="plans">
+  <figure>
+    <svg viewBox="-4 -36 312 350" role="img" aria-label={`Front view: the build is ${BUILD.width} mm wide and ${BUILD.height} mm high, inside a ${inner} mm picture space.`}>
+      <path fill="#17130f" d={`M0 0h${outer}v${outer}H0z`} />
+      <path fill="#fffdf5" d={`M${edge} ${edge}h${inner}v${inner}h-${inner}z`} />
+      {levels.map(({ y, height, color }) => (
+        <g>
+          <path style={`fill:var(${color})`} d={`M${left} ${y}h${BUILD.width}v${height}h-${BUILD.width}z`} />
+          <path fill="#17130f" d={`M${left} ${y + height - 3.2}h${BUILD.width}v3.2h-${BUILD.width}z${studs(left, BUILD.studsWide, y + height - 3.2)}`} />
+        </g>
+      ))}
+      {[left, left + 128].map(x => (
+        <g>
+          <path fill="#dcd8cf" stroke="#17130f" stroke-width="2" d={`M${x + 1} ${eaves - gable + 1}h110v${gable}h-110z`} />
+          <path fill="#17130f" d={`M${x} ${eaves}h112v3.2h-112z${studs(x, 14, eaves - gable)}`} />
+        </g>
+      ))}
+      <g stroke="#17130f" stroke-width="2" stroke-linejoin="round">
+        <path fill="#fffdf5" d="M52 256v-17q0-5 5-5h16q5 0 5 5v17z" /><path fill="#ffc914" d="M58 217v-4h14v4q4 0 4 4v9q0 4-4 4H58q-4 0-4-4v-9q0-4 4-4z" /><path fill="none" stroke-linecap="round" d="M61 223h.01M69 223h.01M61 227q4 3 8 0" />
+        <path fill="#f0392b" d="M190 179.200v-17q0-5 5-5h16q5 0 5 5v17z" /><path fill="#ffc914" d="M196 140v-4h14v4q4 0 4 4v9q0 4-4 4h-14q-4 0-4-4v-9q0-4 4-4z" /><path fill="none" stroke-linecap="round" d="M199 146h.01M207 146h.01M199 150q4 3 8 0" />
+        <path fill="#2cc0d3" d="M112 108.800v-17q0-5 5-5h16q5 0 5 5v17z" /><path fill="#ffc914" d="M118 69.600v-4h14v4q4 0 4 4v9q0 4-4 4h-14q-4 0-4-4v-9q0-4 4-4z" /><path fill="none" stroke-linecap="round" d="M121 76h.01M129 76h.01M121 80q4 3 8 0" />
+      </g>
+      <g class="measure"><path d={`M${edge} -12h${inner}M${edge} -18v12M${edge + inner} -18v12`} /><path d={`M${left} 287h${BUILD.width}M${left} 281v12M${left + BUILD.width} 281v12`} /><path d={`M286 ${bottom - BUILD.height}v${BUILD.height}M280 ${bottom - BUILD.height}h12M280 ${bottom}h12`} /></g>
+      <text x={outer / 2} y="-24" text-anchor="middle">{inner / 10} cm picture space</text>
+      <text x={outer / 2} y="307" text-anchor="middle">{BUILD.studsWide} studs = {BUILD.width / 10} cm</text>
+      <text transform={`translate(304 ${outer / 2}) rotate(-90)`} text-anchor="middle">{BUILD.bricksHigh} bricks = {BUILD.height / 10} cm</text>
+    </svg>
+    <figcaption><strong>From the front.</strong> Thirty studs one way and twenty-five bricks the other come out at the same 24 cm. LEGO maths is kind sometimes.</figcaption>
+  </figure>
+  <figure>
+    <svg viewBox="-62 -36 184 350" role="img" aria-label={`Side view: the lining of the frame is about ${lining} mm deep. The floors of the build take ${BUILD.depth} mm and a cart wheel sticks out about 6 mm more.`}>
+      <path fill="#17130f" d={`M0 0h${depth}v${outer}H0z`} />
+      <path fill="#a9e6ee" d={`M1.5 ${edge}h${back - lining - 1.5}v${inner}h-${back - lining - 1.5}z`} />
+      <path fill="#b58a5a" d={`M${back} ${edge}h${depth - back - 1.5}v${inner}h-${depth - back - 1.5}z`} />
+      <path fill="#fffdf5" d={`M${back - lining} ${edge}h${lining}v${inner}h-${lining}z`} />
+      {levels.map(({ y, height, color }) => (
+        <g>
+          <path style={`fill:var(${color})`} d={`M${wall} ${y}h${BUILD.depth}v${height}h-${BUILD.depth}z`} />
+          <path fill="#17130f" d={`M${wall} ${y + height - 3.2}h${BUILD.depth}v3.2h-${BUILD.depth}z${studs(wall, BUILD.studsDeep, y + height - 3.2)}`} />
+          <path fill="#17130f" fill-opacity=".28" d={`M${back - 8} ${y}h8v${height - 3.2}h-8z`} />
+        </g>
+      ))}
+      <path fill="#dcd8cf" stroke="#17130f" stroke-width="2" d={`M${back - 9} ${eaves - gable + 1}h8v${gable}h-8z`} />
+      <path fill="#17130f" d={`M${wall} ${eaves}h${BUILD.depth}v3.2h-${BUILD.depth}zM${wall - BUILD.wheels} 92h${BUILD.wheels}v16h-${BUILD.wheels}z`} />
+      <path fill="none" stroke="#17130f" stroke-width="2" d={`M-20 100H${wall - BUILD.wheels - 1}`} />
+      <text x="-23" y="90" text-anchor="end">Wheel</text><text x="-23" y="104" text-anchor="end">+6 mm</text>
+      <text x="-8" y="22" text-anchor="end">Window</text><text x="68" y="22">Back</text>
+      <g class="measure"><path d={`M${back - lining} -12h${lining}M${back - lining} -18v12M${back} -18v12`} /><path d={`M${wall} 287h${BUILD.depth}M${wall} 281v12M${back} 281v12`} /></g>
+      <text x={depth / 2} y="-24" text-anchor="middle">About {lining / 10} cm inside</text>
+      <text x={wall + BUILD.depth / 2} y="307" text-anchor="middle">{BUILD.studsDeep} studs = {BUILD.depth / 10} cm</text>
+    </svg>
+    <figcaption><strong>From the side.</strong> The lining is about {lining / 10} cm deep. Four studs leave some air in front for wheels, noses and big hair.</figcaption>
+  </figure>
+</div>

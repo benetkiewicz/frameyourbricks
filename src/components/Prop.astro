@@ -1,10 +1,10 @@
 ---
-export type PropName = 'awning' | 'owl' | 'palm' | 'brick' | 'astronaut' | 'steam' | 'snowflake' | 'spill' | 'ghost' | 'tentacle'
+export type PropName = 'awning' | 'owl' | 'palm' | 'brick' | 'astronaut' | 'steam' | 'snowflake' | 'spill' | 'ghost' | 'tentacle' | 'tape'
 interface Props { name: PropName; class?: string; color?: string }
 const { name, class: extra, color } = Astro.props
 const viewBox = {
   awning: '0 0 140 56', owl: '0 0 80 104', palm: '-36 0 232 150', brick: '0 0 124 126', astronaut: '0 0 100 128',
-  steam: '0 0 150 116', snowflake: '0 0 120 120', spill: '0 0 190 260', ghost: '0 0 150 220', tentacle: '0 -26 180 298',
+  steam: '0 0 150 116', snowflake: '0 0 120 120', spill: '0 0 190 260', ghost: '0 0 150 220', tentacle: '0 -26 180 298', tape: '0 0 190 100',
 }[name]
 ---
 <svg class:list={['prop', `prop-${name}`, extra]} viewBox={viewBox} aria-hidden="true" style={color && `color:${color}`}>
@@ -52,6 +52,14 @@ const viewBox = {
         ))}
         <path fill="none" d="M64 62a13 13 0 0 1 17-11M100 24a14 14 0 0 1 13 14" />
       </g>
+    )}
+    {name === 'tape' && (
+      <>
+        <path fill="#fffdf5" d="M120 74H16v22h104z" /><path fill="none" d="M32 74v10M46 74v7M60 74v10M74 74v7M88 74v10M102 74v7" />
+        <path fill="#17130f" d="M8 70h10v30H8z" />
+        <path fill="#ffc914" d="M128 4h30q28 0 28 28v64h-82V28q0-24 24-24z" />
+        <circle cx="146" cy="48" r="24" fill="#17130f" /><circle cx="146" cy="48" r="13" fill="#f0392b" />
+      </>
     )}
     {name === 'snowflake' && [11, 4.5].map((width, i) => (
       <path fill="none" stroke={i ? '#fffdf5' : '#17130f'} stroke-width={width}
