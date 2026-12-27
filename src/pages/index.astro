@@ -5,6 +5,8 @@ import Icon from '../components/Icon.astro'
 import Lift from '../components/Lift.astro'
 import Photo from '../components/Photo.astro'
 import Prop from '../components/Prop.astro'
+import Scene from '../components/Scene.astro'
+import Hider from '../components/Hider.astro'
 import { ownBuilds, buildUrl, floorsOf, SITE } from '../lib/builds'
 import { STACK } from '../lib/stack'
 
@@ -16,6 +18,7 @@ const stack = STACK.map(({ slug, floor, sign }) => {
   if (!build) throw new Error(`src/lib/stack.ts names "${slug}", but there is no owner build with that folder`)
   return { build, sign, floor: floorsOf(build)[floor] }
 })
+const crossing = { street: 'spill', castle: 'ghost', harbour: 'tentacle' } as const
 const cta = { free: 'Get the free plans', freestyle: 'Look around inside', paid: 'See the whole build', spotted: 'See the photo' }
 const description = 'Fan-made LEGO® builds that trim big sets down to three floors of tiny stories, a few studs deep, inside an IKEA picture frame.'
 ---
@@ -42,8 +45,9 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
             </li>
           ))}
         </ul>
-        <p class="dim dim-w"><span>25 × 25 cm</span></p>
-        <p class="dim dim-h"><span>4 studs deep</span></p>
+        <p class="dim dim-w"><span>25 cm</span></p>
+        <p class="dim dim-h"><span>25 cm</span></p>
+        <p class="depth">Only a few studs deep</p>
       </div>
       <div class="hero-copy">
         <p>I take a big LEGO® set, keep the best three scenes and rebuild them a few studs deep, so the whole thing hangs on a wall in an IKEA picture frame.</p>
@@ -54,9 +58,10 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
     <Prop name="brick" class="hero-brick" color="#2cc0d3" />
   </section>
 
-  {tenants.map((build, i) => (
+  <div class="building">
+  {tenants.map(build => (
     <section class={`room room-${build.data.room} tenant`} aria-labelledby={`t-${build.id}`}>
-      <span class="level" aria-hidden="true">{tenants.length - i}</span>
+      {build.data.scene && <Scene name={build.data.scene} />}
       <div class="wrap">
         <Lift {build} sizes="(min-width: 900px) 84vw, 72vw" widths={[480, 800, 1200]} quality={50} />
         <div class="tenant-copy">
@@ -66,6 +71,7 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
           <a class="btn" href={buildUrl(build)}>{cta[build.data.kind]}<span class="sr">: {build.data.name}</span><Icon name="next" /></a>
         </div>
       </div>
+      {build.data.scene && <Prop name={crossing[build.data.scene]} class="crossing" />}
     </section>
   ))}
 
@@ -80,6 +86,7 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
           <p>Choose one you love but have no shelf for. Find three moments worth keeping, right down to the last coffee mug.</p>
         </li>
         <li>
+          <Hider class="on-step" />
           <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#ff8fc0" d="M18 6h84v18H18z"/><path fill="#ffc914" d="M18 30h84v18H18z"/><path fill="#a6d82b" d="M18 54h84v18H18z"/><path fill="#17130f" d="M10 24h100v4H10zM10 48h100v4H10zM10 72h100v4H10z"/></svg>
           <h3>Build three floors</h3>
           <p>Rebuild each scene a few studs deep. Stack them so every minifigure can see out of the front.</p>
@@ -92,4 +99,11 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
       </ol>
     </div>
   </section>
+  <div class="shaft" aria-hidden="true">
+    <div class="track">
+      {['R', '3', '2', '1', 'B'].map(tick => <span>{tick}</span>)}
+      <svg class="cab" viewBox="0 0 44 56"><g stroke="#17130f" stroke-width="3" stroke-linejoin="round"><path fill="#fffdf5" d="M2 2h40v52H2z"/><path fill="#ffc914" d="M17 16v-5h10v5h3q4 0 4 4v13q0 4-4 4H14q-4 0-4-4V20q0-4 4-4z"/><path fill="#f0392b" d="M6 54V44q0-6 6-6h20q6 0 6 6v10z"/><path fill="none" stroke-linecap="round" d="M17 24h.01M27 24h.01M17 30q5 4 10 0"/></g></svg>
+    </div>
+  </div>
+  </div>
 </Base>

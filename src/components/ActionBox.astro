@@ -31,7 +31,7 @@ const [main, ...others] = filesOf(build)
   {kind === 'freestyle' && (
     <>
       <h2 id="action-title">Have a good look</h2>
-      <a class="btn" href="#lift"><Icon name="eye" /><span>Peek inside, floor by floor</span></a>
+      <a class="btn" href="#floors" data-ride="top"><Icon name="eye" /><span>Peek inside</span></a>
       <p>I made this one up as I went, so there is nothing to download.</p>
       <p><a href="/#how-it-works">See how to make up your own</a></p>
     </>
@@ -46,7 +46,7 @@ const [main, ...others] = filesOf(build)
   {kind === 'spotted' && (
     <>
       <h2 id="action-title">Have a good look</h2>
-      <a class="btn" href="#lift"><Icon name="eye" /><span>Peek inside, floor by floor</span></a>
+      <a class="btn" href="#floors" data-ride="top"><Icon name="eye" /><span>Peek inside</span></a>
       <p>This is somebody else’s build. I found the photo online and have no plans to share.</p>
     </>
   )}

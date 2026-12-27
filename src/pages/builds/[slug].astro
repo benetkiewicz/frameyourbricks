@@ -3,6 +3,7 @@ import { render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import ActionBox from '../../components/ActionBox.astro'
 import Badge from '../../components/Badge.astro'
+import Hider from '../../components/Hider.astro'
 import Icon from '../../components/Icon.astro'
 import Lift from '../../components/Lift.astro'
 import Photo from '../../components/Photo.astro'
@@ -11,7 +12,8 @@ import { allBuilds, buildUrl, floorsOf, tiltOf, SITE, type Build } from '../../l
 export async function getStaticPaths() {
   const builds = await allBuilds()
   return builds.map((build, i) => {
-    const neighbours = [...builds.slice(i + 1), ...builds.slice(0, i)].slice(0, 2)
+    const others = [...builds.slice(i + 1), ...builds.slice(0, i)]
+    const neighbours = [...others.filter(b => !b.data.filler), ...others.filter(b => b.data.filler)].slice(0, 2)
     return { params: { slug: build.id }, props: { build, neighbours } }
   })
 }
@@ -38,7 +40,7 @@ const jsonLd = {
   ...(data.set && { isBasedOn: { '@type': 'Product', name: `LEGO ${data.set.name}`, sku: data.set.number, brand: { '@type': 'Brand', name: 'LEGO' } } }),
 }
 ---
-<Base title={`${data.name}${byline} | Frame Your Bricks`} {description} {path} room={data.room} {image} imageAlt={data.alt} {jsonLd}>
+<Base title={`${data.name}${byline} | Frame Your Bricks`} {description} {path} room={data.room} {image} imageAlt={data.alt} {jsonLd} article>
   <article>
     <section class={`room room-${data.room} flat`}>
       <div class="wrap">
@@ -47,23 +49,22 @@ const jsonLd = {
           <Badge {build} />
           <h1>{data.name}</h1>
         </header>
-        <Lift {build} id="lift" sizes={LIFT_SIZES} widths={[480, 800, 1200, 1600]} eager />
+        <Lift {build} linkable sizes={LIFT_SIZES} widths={[480, 800, 1200, 1600]} eager />
         <div class="flat-copy">
-          {data.set
-            ? <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}</p>
-            : <p class="set">A framed LEGO® build</p>}
+          {data.set && <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}</p>}
           <div class="story"><Content /></div>
           <ActionBox {build} />
         </div>
       </div>
     </section>
 
-    <section class={`floors room-${data.room}`} aria-label="Floor by floor">
+    <section class={`floors room-${data.room}`} id="floors" aria-label="Floor by floor">
       {floors.map((floor, i) => (
         <div class={`floor floor-${i}`}>
           <div class="wrap">
-            <a class="window" href="#lift" data-ride={floor.key} aria-label={`Take the lift to the ${floor.level.toLowerCase()} floor`}>
+            <a class="window" href={`#ride-${floor.key}`} data-ride={floor.key} aria-label={`Take the lift to the ${floor.level.toLowerCase()} floor`}>
               <Photo src={data.photo} crop={floor.crop} alt="" sizes="(min-width: 900px) 58vw, 92vw" widths={[480, 800, 1200]} />
+              {i === 1 && <Hider class="on-window" />}
             </a>
             <div>
               <p class="floor-sign">{floor.level} floor</p>
@@ -76,7 +77,7 @@ const jsonLd = {
     </section>
 
     {provenance && (
-      <section class="room room-plaster origin" aria-labelledby="origin-title">
+      <section class:list={['room room-plaster origin', { strip: !data.photos.length }]} aria-labelledby="origin-title">
         <div class="wrap">
           <div>
             <h2 id="origin-title">Where it came from</h2>
@@ -90,7 +91,10 @@ const jsonLd = {
           </div>
           {data.photos.map(photo => (
             <figure>
-              <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 46vw, 90vw" widths={[480, 800, 1200]} />
+              <a class="enlarge" href={photo.src.src}>
+                <Photo src={photo.src} alt={photo.alt} sizes="(min-width: 900px) 52vw, 90vw" widths={[480, 800, 1200]} />
+                <span class="enlarge-cue"><Icon name="zoom" />View full size</span>
+              </a>
               {(photo.caption || photo.credit) && <figcaption>{photo.caption}{photo.credit && ` Photo: ${photo.credit}`}</figcaption>}
             </figure>
           ))}
@@ -110,7 +114,7 @@ const jsonLd = {
           <li class={`room-${b.data.room}`} style={`--tilt:${tiltOf(b)}deg`}>
             <a href={buildUrl(b)}>
               <span class="hang"><span class:list={['photo', { unframed: b.data.unframed }]}><Photo src={b.data.photo} alt="" sizes="(min-width: 900px) 22vw, 42vw" widths={[320, 480, 640]} quality={45} /></span></span>
-              <span class="plate-name">{b.data.name}</span>
+              <span class="plate"><span class="plate-name">{b.data.name}</span><Badge build={b} /></span>
             </a>
           </li>
         ))}

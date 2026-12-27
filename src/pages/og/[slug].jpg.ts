@@ -31,7 +31,7 @@ async function stackPhoto(builds: Build[]) {
 async function card(photo: Buffer, background: string, tilt: number) {
   const hung = await sharp(photo).resize({ height: 500 }).ensureAlpha().rotate(tilt, { background: '#0000' }).png().toBuffer({ resolveWithObject: true })
   const left = Math.round((WIDTH - hung.info.width) / 2)
-  const studs = Array.from({ length: 25 }, (_, i) => `<rect x="${i * 48 + 10}" y="582" width="28" height="14"/>`).join('')
+  const studs = Array.from({ length: 25 }, (_, i) => `<rect x="${i * 48 + 7}" y="585" width="34" height="16" rx="4"/>`).join('')
   const slab = Buffer.from(`<svg width="${WIDTH}" height="${HEIGHT}"><g fill="${INK}"><rect y="594" width="${WIDTH}" height="36"/>${studs}</g></svg>`)
   const shadow = await sharp(hung.data).linear([0, 0, 0, 0.45], [23, 19, 15, 0]).png().toBuffer()
   return sharp({ create: { width: WIDTH, height: HEIGHT, channels: 3, background } })

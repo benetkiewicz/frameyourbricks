@@ -4,6 +4,7 @@ kind: free
 order: 1
 room: pool
 prop: awning
+scene: street
 set: { name: Townhouse Pet Shop & Café, number: "31097" }
 photo: ./photo.jpg
 alt: "Black shadow-box frame holding three LEGO floors: a hot-dog cart beside a tram stop, a café terrace, and a pet shop with a big-eyed cat."

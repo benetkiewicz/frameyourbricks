@@ -68,7 +68,8 @@ the build stops and tells you which file and which field.
 | `designer`, `buy` | paid | `{ name, url }` and `{ store, url, mocId }` |
 | `pieces`, `steps`, `files`, `note` | no | Shown in the action box. File sizes are read from disk |
 | `photos` | no | More pictures: `src`, `alt`, and optionally `caption`, `credit` |
-| `prop` | no | Decoration on the frame: `awning`, `owl`, `palm` or `brick` |
+| `prop` | no | Decoration on the frame: `awning`, `owl`, `palm`, `brick`, `mug`, `astronaut`, `duck` or `plane` |
+| `scene` | no | Wall drawing on the home page: `street`, `castle` or `harbour`. Without it the wall stays plain |
 | `unframed` | no | `true` draws a frame around a picture that has none |
 | `filler` | no | `true` marks a placeholder: listed in the gallery, never on the home page |
 
@@ -105,7 +106,7 @@ From then on every push to `main` is live a minute or two later.
 
 `npm run build` fails when:
 
-- the home page needs more than 350 KB on a phone, its hero images more than 150 KB, CSS more than 15 KB, JavaScript
+- the home page or the gallery needs more than 350 KB on a phone, hero images more than 150 KB, CSS more than 15 KB, JavaScript
   more than 4 KB, or there are more than two font files;
 - the HTML is invalid, a link is dead, an image has no dimensions, or a page shares its title or description;
 - a build has a missing or impossible field.

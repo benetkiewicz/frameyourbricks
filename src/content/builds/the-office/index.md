@@ -3,7 +3,8 @@ name: The Office
 kind: spotted
 order: 5
 filler: true
-room: sun
+room: pool
+prop: plane
 set: { name: The Office, number: "21336" }
 photo: ./photo.jpg
 alt: "Black frame with three LEGO office floors: reception with a camera crew, two meeting rooms, and a row of desks beside a copier."

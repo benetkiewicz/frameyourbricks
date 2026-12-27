@@ -4,6 +4,7 @@ kind: spotted
 order: 6
 filler: true
 room: lime
+prop: mug
 set: { name: Central Perk, number: "21319" }
 photo: ./photo.jpg
 alt: "Black frame with three LEGO coffee-house floors: a reserved table, the coffee bar, and friends on an orange couch beside a guitarist."

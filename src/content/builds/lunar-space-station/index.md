@@ -3,7 +3,8 @@ name: Lunar Space Station
 kind: spotted
 order: 7
 filler: true
-room: pool
+room: bubblegum
+prop: astronaut
 set: { name: Lunar Space Station, number: "60227" }
 photo: ./photo.jpg
 alt: "Black frame with a white LEGO space station stacked down one side and an astronaut floating outside beside the solar panels."

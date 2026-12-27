@@ -4,6 +4,7 @@ kind: freestyle
 order: 2
 room: bubblegum
 prop: owl
+scene: castle
 photo: ./photo.jpg
 alt: "Black shadow-box frame with a sand-coloured LEGO castle: a potions tower, a study room, a potions bench, and a brick archway with a ghost under it."
 summary: "Lights out was an hour ago and nobody has noticed. The potions master is glowering in his tower, two students are practising with their wands, and a ghost is running off with a diary."
@@ -21,6 +22,6 @@ floors:
     crop: [15.6, 67.2, 77, 26]
     zoom: [15.6, 67.2, 34.6, 26]
 ---
-Lights out was an hour ago and nobody has noticed. The potions master is glowering in his tower, two students are practising with their wands, and a ghost is running off with a diary.
+Lights out in this LEGO® castle was an hour ago and nobody has noticed. The potions master is glowering in his tower, two students are practising with their wands, and a ghost is running off with a diary.
 
 The castle does not do neat floors. The left wing has its own ideas, its own roofline and a headmaster standing on top of it.

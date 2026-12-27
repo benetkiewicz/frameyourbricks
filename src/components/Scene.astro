@@ -1,0 +1,41 @@
+---
+// Drawn for a 1440 px wide room: x 0 to 1440 is the visible wall, the rest only shows on wider screens.
+// Tall shapes stay behind the frame, and the side with the text only gets something low along the floor.
+export type SceneName = 'street' | 'castle' | 'harbour'
+interface Props { name: SceneName }
+const { name } = Astro.props
+const grid = (x: number, y: number, columns: number, rows: number, dx = 44, dy = 66) =>
+  Array.from({ length: columns * rows }, (_, i) => `M${x + (i % columns) * dx} ${y + Math.floor(i / columns) * dy}h24v36h-24z`).join('')
+const arches = (points: number[][]) => points.map(([x, y]) => `M${x} ${y}v-22a12 12 0 0 1 24 0v22z`).join('')
+const waves = (y: number, shift: number) => `M${-300 + shift} ${y}${'q30-34 60 0t60 0'.repeat(17)}V800H-300z`
+---
+<svg class={`scene scene-${name}`} viewBox="-240 0 1920 760" aria-hidden="true">
+  {name === 'street' && (
+    <>
+      <path class="light" d="M1000 96a26 26 0 0 1 8-50 40 40 0 0 1 74-12 32 32 0 0 1 52 18 23 23 0 0 1-2 44zM1330 150a18 18 0 0 1 4-34 28 28 0 0 1 52-8 22 22 0 0 1 36 12 16 16 0 0 1 0 30z" />
+      <path class="dark" d="M-240 760V240h130v-60h110v580zM0 760V190h24v-34h28v-34h48v34h28v34h22V70h50V26h36v44h114v690zM350 760V120l96-96 96 96v640zM552 760V60h30V20h70v40h48v700z" />
+      <path class="light" d={grid(-210, 270, 2, 6) + grid(-86, 210, 2, 7) + grid(18, 220, 3, 7) + grid(176, 100, 4, 2) + grid(400, 130, 2, 1, 66) + grid(580, 90, 3, 1)} />
+      <path class="dark" d="M779 760V330h10v430zM769 760v-14h30v14zM756 330q0-34 28-34t28 34z" /><path class="light" d="M763 330h42l-8 18h-26z" />
+      <path class="dark" d="M880 748v-92q0-16 16-16h238q16 0 16 16v92zM1000 640l16-26h26l16 26z" /><path class="light" d="M896 658h50v34h-50zM958 658h50v34h-50zM1020 658h50v34h-50zM1082 658h52v34h-52z" />
+      <path class="dark" d="M900 760a20 20 0 0 1 40 0zM1090 760a20 20 0 0 1 40 0zM1230 760q0-34 34-34 8-26 40-22 30-22 56 6 34-4 34 24 26 0 26 26zM1480 760V300h160v460z" />
+    </>
+  )}
+  {name === 'castle' && (
+    <>
+      <path class="light" d="M470 40a62 62 0 1 0 62 92 78 78 0 0 1-62-92zM150 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6zM372 26l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM604 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+      <path class="dark" d="M640 760V290h24v24h24v-24h24v24h20V130l54-112 54 112v110h44V90h26v24h26V90h26v24h26V90h26v150h40V140l50-116 50 116v110h150V190l64-150 64 150v70h180v500z" />
+      <path class="light" d={arches([[774, 190], [900, 170], [940, 170], [1092, 200], [1300, 250], [1380, 250], [1300, 370], [1380, 370], [1300, 490], [1380, 490], [1300, 610], [1380, 610], [1340, 220]])} />
+      <path class="dark" d="M-240 760V700q120-50 260-12 150-50 320-8 150-34 300 10v70zM60 700l26-64 26 64zM100 706l20-48 20 48zM420 700l28-70 28 70zM464 706l20-48 20 48zM540 710l22-54 22 54z" />
+      <path class="dark" d="M330 96q12-14 22 0 10-14 22 0-14-2-22 12-8-14-22-12zM236 60q10-12 18 0 8-12 18 0-12-2-18 10-6-12-18-10z" />
+    </>
+  )}
+  {name === 'harbour' && (
+    <>
+      <path class="light" d="M130 120q220-60 480 0-40 200 0 420-240-50-480 0 40-210 0-420zM960 34q24-28 46 0 22-28 46 0-26-6-46 18-20-24-46-18zM1130 84q18-20 34 0 16-20 34 0-20-4-34 14-14-18-34-14zM1240 30q14-16 26 0 12-16 26 0-14-4-26 10-12-14-26-10z" />
+      <path class="dark" d="M362 760V0h16v760zM330 96h80v-34h-80zM378 4h104l-22 26 22 26H378zM100 110h540v12H100zM100 530h540v12H100zM56 760 370 60l6 4L66 760zM690 760 376 60l-6 4 310 696z" />
+      <path class="dark" d="M-60 560h110v44h650v-60h130q-10 150-90 220H20q-70-60-80-204z" /><path class="light" d="M10 640a17 17 0 1 0 .1 0zM90 650a17 17 0 1 0 .1 0zM690 640a17 17 0 1 0 .1 0zM760 625a17 17 0 1 0 .1 0z" />
+      <path class="dark" d="M920 760q20-54 110-54t110 54zM1022 712q-8-50 12-86l10 4q-16 38-10 82zM1040 628q-40-24-66 6 34-8 66-6 34-28 64 2-34-8-64-2-6 30 14 46 2-26-14-46z" />
+      <path class="light" d={waves(716, 0)} /><path class="dark" d={waves(740, 30)} />
+    </>
+  )}
+</svg>

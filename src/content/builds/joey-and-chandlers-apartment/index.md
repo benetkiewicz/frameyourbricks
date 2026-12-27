@@ -3,7 +3,8 @@ name: Joey & Chandler’s Apartment
 kind: spotted
 order: 8
 filler: true
-room: bubblegum
+room: pool
+prop: duck
 set: { name: The Friends Apartments, number: "10292" }
 photo: ./photo.jpg
 alt: "Computer render of a framed LEGO apartment on three floors: a yellow sofa with a white dog statue, two recliners and a canoe, and a kitchen with a foosball table."

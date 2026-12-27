@@ -4,6 +4,7 @@ kind: free
 order: 4
 filler: true
 room: sun
+prop: brick
 unframed: true
 set: { name: Townhouse Pet Shop & Café, number: "31097" }
 photo: ./photo.png

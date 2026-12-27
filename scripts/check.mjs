@@ -8,7 +8,8 @@ import { parse } from 'node-html-parser'
 
 const KB = 1024
 const PHONE = { width: 390, density: 3 }
-const LIMITS = { home: 350, hero: 150, css: 15, js: 4, fontFiles: 2 }
+const LIMITS = { page: 350, hero: 150, css: 15, js: 4, fontFiles: 2 }
+const LIMITED_PAGES = ['index.html', 'builds/index.html']
 const SITE = 'https://frameyourbricks.com'
 
 const problems = []
@@ -59,7 +60,7 @@ for (const [file, { html, root }] of docs) {
   const total = size.html + size.css + (jsInline ? 0 : size.js) + size.fonts + size.images
   rows.push({ page: urlOf(file), ...Object.fromEntries(Object.entries({ ...size, total }).map(([k, v]) => [k, +(v / KB).toFixed(1)])) })
 
-  if (file === 'index.html' && total > LIMITS.home * KB) complain(`${(total / KB).toFixed(1)} KB on a phone, the limit is ${LIMITS.home} KB`)
+  if (LIMITED_PAGES.includes(file) && total > LIMITS.page * KB) complain(`${(total / KB).toFixed(1)} KB on a phone, the limit is ${LIMITS.page} KB`)
   if (size.hero > LIMITS.hero * KB) complain(`hero images weigh ${(size.hero / KB).toFixed(1)} KB, the limit is ${LIMITS.hero} KB`)
   if (size.css > LIMITS.css * KB) complain(`CSS is over ${LIMITS.css} KB`)
   if (size.js > LIMITS.js * KB) complain(`JavaScript is over ${LIMITS.js} KB`)

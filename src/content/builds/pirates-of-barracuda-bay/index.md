@@ -4,6 +4,7 @@ kind: paid
 order: 3
 room: lime
 prop: palm
+scene: harbour
 set: { name: Pirates of Barracuda Bay, number: "21322" }
 designer: { name: Bejkrools, url: "https://rebrickable.com/mocs/MOC-84700/Bejkrools/pirates-of-barracuda-bay-frame/" }
 buy:

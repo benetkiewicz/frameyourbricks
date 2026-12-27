@@ -1,43 +1,89 @@
 ---
-interface Props { name: 'awning' | 'owl' | 'palm' | 'brick'; class?: string; color?: string }
+export type PropName = 'awning' | 'owl' | 'palm' | 'brick' | 'mug' | 'astronaut' | 'duck' | 'plane' | 'spill' | 'ghost' | 'tentacle'
+interface Props { name: PropName; class?: string; color?: string }
 const { name, class: extra, color } = Astro.props
-const viewBox = { awning: '0 0 140 56', owl: '0 0 80 104', palm: '-36 0 232 150', brick: '0 0 124 126' }[name]
-const leaves = [-78, -46, -14, 18, 50, 82]
+const viewBox = {
+  awning: '0 0 140 56', owl: '0 0 80 104', palm: '-36 0 232 150', brick: '0 0 124 126', mug: '0 0 112 128', astronaut: '0 0 100 128',
+  duck: '0 0 116 100', plane: '0 0 136 92', spill: '0 0 190 260', ghost: '0 0 150 220', tentacle: '0 -26 180 298',
+}[name]
 ---
 <svg class:list={['prop', `prop-${name}`, extra]} viewBox={viewBox} aria-hidden="true" style={color && `color:${color}`}>
-  {name === 'awning' && (
-    <g stroke="#17130f" stroke-width="3" stroke-linejoin="round">
-      {[0, 1, 2, 3, 4].map(i => (
-        <path fill={i % 2 ? '#fffdf5' : '#f0392b'} d={`M${20 + i * 20} 3h20L${29.600 + i * 26.800 - 1} 38a13.400 13.400 0 0 1-26.800 0z`} />
-      ))}
-    </g>
-  )}
-  {name === 'owl' && (
-    <g stroke="#17130f" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round">
-      <path fill="#fffdf5" d="M16 34C16 12 26 4 40 4s24 8 24 30c8 12 10 32 2 46-5 9-14 14-26 14s-21-5-26-14c-8-14-6-34 2-46z" />
-      <path fill="none" d="M14 46c-4 14-3 26 4 36M66 46c4 14 3 26-4 36M32 58l4 4 4-4 4 4 4-4M28 70l4 4 4-4 4 4 4-4 4 4 4-4" />
-      <circle cx="30" cy="30" r="8" fill="#ffc914" /><circle cx="50" cy="30" r="8" fill="#ffc914" />
-      <path fill="#17130f" d="m36 38 4 8 4-8z" />
-      <path d="M30 30h.01M50 30h.01" stroke-width="7" />
-      <path fill="none" stroke="#ffc914" stroke-width="6" d="M32 97v3M48 97v3" />
-    </g>
-  )}
-  {name === 'palm' && (
-    <g stroke="#17130f" stroke-width="3" stroke-linejoin="round" transform="translate(80 30)">
-      {leaves.map((angle, i) => (
-        <path fill={i % 2 ? '#1f9d4d' : '#35c566'} transform={`rotate(${angle})`} d="M0 0C16 24 15 72 0 112-15 72-16 24 0 0z" />
-      ))}
-      <circle r="12" fill="#35c566" /><circle r="5" fill="#1f9d4d" />
-    </g>
-  )}
-  {name === 'brick' && (
-    <g stroke="#17130f" stroke-width="3.500" stroke-linejoin="round">
-      <path fill="currentColor" d="M2 42 57 13l65 26v52l-55 32L2 95z" />
-      <path fill="#17130f" fill-opacity=".28" d="M67 70l55-31v52l-55 32z" />
-      <path fill="none" d="M2 42l65 28 55-31M67 70v53" />
-      {[[59, 18], [90, 31], [32, 32], [64, 46]].map(([x, y]) => (
-        <path fill="currentColor" d={`M${x - 14} ${y - 6}v9a14 7 0 0 0 28 0v-9a14 7 0 0 0-28 0a14 7 0 0 0 28 0`} />
-      ))}
-    </g>
-  )}
+  <g stroke="#17130f" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    {name === 'awning' && [0, 1, 2, 3, 4].map(i => (
+      <path class="flap" fill={i % 2 ? '#fffdf5' : '#f0392b'} d={`M${20 + i * 20} 3h20L${28.6 + i * 26.8} 38a13.4 13.4 0 0 1-26.8 0z`} />
+    ))}
+    {name === 'owl' && (
+      <>
+        <path fill="#fffdf5" d="M16 34C16 12 26 4 40 4s24 8 24 30c8 12 10 32 2 46-5 9-14 14-26 14s-21-5-26-14c-8-14-6-34 2-46z" />
+        <path fill="none" d="M14 46c-4 14-3 26 4 36M66 46c4 14 3 26-4 36M32 58l4 4 4-4 4 4 4-4M28 70l4 4 4-4 4 4 4-4 4 4 4-4" />
+        <g class="eyes"><circle cx="30" cy="30" r="8" fill="#ffc914" /><circle cx="50" cy="30" r="8" fill="#ffc914" /><path d="M30 30h.01M50 30h.01" stroke-width="7" /></g>
+        <path fill="#17130f" d="m36 38 4 8 4-8z" /><path fill="none" stroke="#ffc914" stroke-width="6" d="M32 97v3M48 97v3" />
+      </>
+    )}
+    {name === 'palm' && (
+      <g transform="translate(80 30)">
+        <g class="leaves">
+          {[-78, -46, -14, 18, 50, 82].map((angle, i) => <path fill={i % 2 ? '#1f9d4d' : '#35c566'} transform={`rotate(${angle})`} d="M0 0C16 24 15 72 0 112-15 72-16 24 0 0z" />)}
+          <circle r="12" fill="#35c566" /><circle r="5" fill="#1f9d4d" />
+        </g>
+      </g>
+    )}
+    {name === 'brick' && (
+      <>
+        <path fill="currentColor" d="M2 42 57 13l65 26v52l-55 32L2 95z" />
+        <path fill="#17130f" fill-opacity=".28" d="M67 70l55-31v52l-55 32z" />
+        <path fill="none" d="M2 42l65 28 55-31M67 70v53" />
+        {[[59, 18], [90, 31], [32, 32], [64, 46]].map(([x, y]) => <path fill="currentColor" d={`M${x - 14} ${y - 6}v9a14 7 0 0 0 28 0v-9a14 7 0 0 0-28 0a14 7 0 0 0 28 0`} />)}
+      </>
+    )}
+    {name === 'mug' && (
+      <>
+        <path class="steam" fill="none" d="M30 30c-8-10 8-14 0-25M50 30c-8-10 8-14 0-25" />
+        <path fill="none" stroke-width="15" d="M74 62c34-6 34 42 0 36" /><path fill="none" stroke="#f0392b" stroke-width="8" d="M74 62c34-6 34 42 0 36" />
+        <path fill="#f0392b" d="M6 42h68v70q0 13-13 13H19q-13 0-13-13z" /><path fill="#fffdf5" d="M6 66h68v24H6z" /><path fill="#6b3a1e" d="M6 42a34 8 0 0 0 68 0 34 8 0 0 0-68 0z" />
+      </>
+    )}
+    {name === 'astronaut' && (
+      <>
+        <path fill="#fffdf5" d="M28 64 8 84l10 12 16-10M72 64l22-14-8-14-18 14M34 98l-6 24h18l5-18 7 18h16l-6-26z" />
+        <path fill="#fffdf5" d="M28 58h44v36q0 8-8 8H36q-8 0-8-8z" /><circle cx="50" cy="34" r="30" fill="#fffdf5" />
+        <path fill="#17130f" d="M28 34q0-16 22-16t22 16-22 16-22-16z" /><path stroke="#2cc0d3" stroke-width="5" d="M38 28q4-4 10-4" fill="none" /><path fill="#f0392b" d="M42 74h16v12H42z" />
+      </>
+    )}
+    {name === 'duck' && (
+      <>
+        <path fill="#ffc914" d="M10 52c14 8 26 8 36 2 4-2 4-6 0-12C36 24 48 4 68 4s32 20 24 38c14 8 16 30 4 42-8 8-20 12-40 12C24 96 6 80 10 52z" />
+        <path fill="#ff7a1a" d="M90 26c8-4 16-4 24 0-4 10-14 14-24 12z" /><path fill="none" d="M44 66c4 12 22 14 32 2" /><path stroke-width="8" d="M74 24h.01" />
+      </>
+    )}
+    {name === 'plane' && (
+      <><path fill="#fffdf5" d="M4 40 132 4 60 60z" /><path fill="#d9d2c2" d="M60 60 132 4 84 78z" /><path fill="#fffdf5" d="M46 52v34l18-22z" /></>
+    )}
+    {name === 'spill' && (
+      <g stroke-width="4.5">
+        <path fill="none" stroke-width="25" d="M126 60c50-8 50 62 0 54" /><path fill="none" stroke="#fffdf5" stroke-width="16" d="M126 60c50-8 50 62 0 54" />
+        <path fill="#fffdf5" d="M14 28h114v98q0 20-20 20H34q-20 0-20-20z" />
+        <path fill="#7a4322" d="M14 28a57 14 0 0 1 114 0v16q0 12-9 12t-9-10-9 0v44q0 9-8 9t-8-9V58q0-8-8-8t-8 8v170q0 16-12 16t-12-16V70q0-9-8-9t-8 9v24q0 8-7 8t-7-8V60q0-9-9-9-2 0-2-8z" />
+        <path fill="none" stroke="#c98a5c" d="M40 26q24-8 52-2" />
+      </g>
+    )}
+    {name === 'ghost' && (
+      <g stroke-width="4.5">
+        <path fill="#fffdf5" d="M20 208V78C20 34 42 8 75 8s55 26 55 70v130l-18-18-19 18-18-18-18 18-19-18z" />
+        <path fill="#fffdf5" d="M22 96C6 98 2 114 8 124c10 2 18-4 22-12M128 96c16 2 20 18 14 28-10 2-18-4-22-12" />
+        <g class="eyes"><ellipse cx="57" cy="62" rx="8" ry="12" fill="#17130f" /><ellipse cx="93" cy="62" rx="8" ry="12" fill="#17130f" /></g>
+        <ellipse cx="75" cy="94" rx="10" ry="13" fill="#17130f" /><path stroke="#ff8fc0" stroke-width="8" d="M38 84h6M106 84h6" />
+      </g>
+    )}
+    {name === 'tentacle' && (
+      <g stroke-width="4.5">
+        <g transform="matrix(1 0 0 -1 0 270)">
+        <path fill="#ff8fc0" d="M44 266C34 196 62 168 84 132c18-30 14-58-8-60-20-1-26 24-8 30-8 16-46 8-48-28C18 30 50 6 86 8c44 3 66 40 58 84-8 46-30 80-14 174z" />
+        {[[126, 66, 9], [124, 96, 10], [112, 130, 11], [104, 166, 12], [102, 206, 13], [108, 246, 13]].map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#ffd3e6" />)}
+        </g>
+        <path fill="#2cc0d3" d="M14 28Q22 12 12-6q22 4 28 18 2-20 20-32 4 20 14 28 10-14 28-24-2 18 6 28 10-14 32-16-10 18 2 32-64 20-128 0z" />
+        <path fill="none" stroke="#fffdf5" d="M34 24q12-8 22 0t22 0 22 0 22-2" />
+      </g>
+    )}
+  </g>
 </svg>
