@@ -28,8 +28,9 @@ const { Content } = await render(build)
 const floors = floorsOf(build)
 const path = buildUrl(build)
 const image = `/og/${build.id}.jpg`
-const byline = data.kind === 'paid' ? ` by ${data.designer!.name}` : ''
+const byline = data.kind === 'credited' ? ` by ${data.designer!.name}` : ''
 const description = `${data.name}${byline}, a framed LEGO® build. ${data.summary}`
+const designUrl = data.designer?.url ?? data.plans?.url
 const provenance = data.set || data.designer || data.photos.length > 0
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -54,7 +55,7 @@ const jsonLd = {
         </header>
         <Lift {build} linkable sizes={LIFT_SIZES} widths={[480, 800, 1200, 1600]} eager />
         <div class="flat-copy">
-          {data.set && <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}</p>}
+          {data.set && <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}{data.set.plus && `, plus ${data.set.plus}`}</p>}
           <div class="story"><Content /></div>
           <ActionBox {build}>{hiding === 'action-box' && <Hider class="on-action" />}</ActionBox>
         </div>
@@ -87,11 +88,11 @@ const jsonLd = {
           <div>
             <h2 id="origin-title">Where it came from</h2>
             <dl>
-              {data.set && <div><dt>Original set</dt><dd>LEGO {data.set.name}, {data.set.number}</dd></div>}
+              {data.set && <div><dt>{data.set.plus ? 'Bricks' : 'Original set'}</dt><dd>LEGO {data.set.name}, {data.set.number}{data.set.plus && `, plus ${data.set.plus}`}</dd></div>}
               {data.designer && (
-                <div><dt>Frame design</dt><dd>{data.designer.url ? <a href={data.designer.url} rel="noopener">{data.designer.name}{data.buy?.mocId && `, ${data.buy.mocId}`}</a> : data.designer.name}</dd></div>
+                <div><dt>Frame design</dt><dd>{designUrl ? <a href={designUrl} rel="noopener">{data.designer.name}{data.plans?.mocId && `, ${data.plans.mocId}`}</a> : data.designer.name}</dd></div>
               )}
-              {data.kind === 'paid' && <div><dt>Built by</dt><dd>Me, from the instructions</dd></div>}
+              {data.kind === 'credited' && <div><dt>Built by</dt><dd>Me{data.price === 'paid' && ', from the instructions'}</dd></div>}
             </dl>
           </div>
           {data.photos.map(photo => (

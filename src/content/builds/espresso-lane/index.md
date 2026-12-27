@@ -1,7 +1,7 @@
 ---
 name: Espresso Lane
 kind: free
-order: 4
+order: 7
 filler: true
 room: sun
 prop: brick

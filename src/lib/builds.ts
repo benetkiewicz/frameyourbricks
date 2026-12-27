@@ -9,8 +9,7 @@ export const SITE = 'https://frameyourbricks.com'
 export const KINDS: Record<Kind, { filter: string; heading: string; intro: string }> = {
   free: { filter: 'Free plans', heading: 'Free plans', intro: 'My own designs. Download the files, dig out your bricks and build one tonight.' },
   freestyle: { filter: 'Freestyle', heading: 'Freestyle builds', intro: 'Made up on the spot, one brick after another. No plans, plenty to look at.' },
-  paid: { filter: 'Paid plans', heading: 'Paid plans', intro: 'Designs by other builders that I bought, built and hung on my own wall.' },
-  spotted: { filter: 'Spotted', heading: 'Spotted in the wild', intro: 'Other people’s frames, found online. Photos only.' },
+  credited: { filter: 'By others', heading: 'Designed by others', intro: 'Other builders came up with these. I put them together and link to the plans.' },
 }
 export const ROOM_HEX = { pool: '#2cc0d3', bubblegum: '#ff8fc0', lime: '#a6d82b', sun: '#ffc914' } as const
 export const FLOORS = ['Top', 'Middle', 'Ground'] as const
@@ -24,8 +23,7 @@ export const badgeText = ({ data }: Build) =>
   ({
     free: 'Free plans',
     freestyle: 'Freestyle · no plans',
-    paid: `Paid plans by ${data.designer?.name}`,
-    spotted: 'Spotted · photo only',
+    credited: `${{ free: 'Free plans', paid: 'Paid plans', unknown: 'Plans' }[data.price ?? 'unknown']} by ${data.designer?.name}`,
   })[data.kind]
 
 export function floorsOf(build: Build) {
