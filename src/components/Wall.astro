@@ -20,7 +20,7 @@ const filters = [
     .filter(f => f.count > 0),
 ]
 
-// Rows of uneven frames on a 12-column wall. Fillers come last, so they never get the widest frame of a row.
+// Rows of uneven frames on a 12-column wall.
 const ROWS = [[7, 5], [5, 7], [6, 3, 3], [4, 5, 3]]
 const WALLS = ['pool', 'bubblegum', 'lime', 'sun']
 const rows: { room: string; items: { build: Build; span: number; index: number }[] }[] = []

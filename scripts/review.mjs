@@ -16,8 +16,7 @@ const PAGES = {
   saturday: '/builds/saturday-at-espresso-lane/',
   'gallery-credited': '/builds/kind/credited/',
 }
-// Extra shots of the screen after pressing a lift button.
-const RIDES = { yule: 'Middle', express: 'Top' }
+const LIFT_SCREENSHOTS = { yule: 'Middle', express: 'Top' }
 await mkdir(out, { recursive: true })
 const site = await serve()
 // Playwright's own headless shell. Never set `channel`: installed Chrome and Edge are off limits here.
@@ -62,8 +61,8 @@ async function visit(name, path, width) {
   await page.waitForTimeout(900)
   const shot = await page.screenshot({ fullPage: true, animations: 'disabled' })
   await sharp(shot).resize({ width: phone ? 780 : width }).png({ palette: true, quality: 90 }).toFile(`${out}/${name}-${width}.png`)
-  if (RIDES[name]) {
-    await page.locator('.panel label', { hasText: RIDES[name] }).click()
+  if (LIFT_SCREENSHOTS[name]) {
+    await page.locator('.panel label', { hasText: LIFT_SCREENSHOTS[name] }).click()
     await page.locator('.lift').scrollIntoViewIfNeeded()
     await page.waitForTimeout(1200)
     await sharp(await page.screenshot()).resize({ width: phone ? 780 : width }).png({ palette: true, quality: 90 }).toFile(`${out}/lift-${name}-${width}.png`)
