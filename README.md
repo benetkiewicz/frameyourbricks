@@ -95,9 +95,9 @@ a strip, and the lift fits it to the frame and dims the other floors. Without a 
 Only Espresso Lane is still marked `filler: true`. Delete its folder in `src/content/builds/` and
 `public/downloads/espresso-lane/`, then push. An empty filter disappears by itself.
 
-### Change the big frame on the home page
+### Change the big frame or the free offer on the home page
 
-`src/lib/stack.ts` says which floor of which build goes where.
+`src/lib/stack.ts` says which floor of which build goes where, and which free build the main button offers.
 
 ## Still to do
 

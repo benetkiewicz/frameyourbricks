@@ -8,7 +8,7 @@ import Prop from '../components/Prop.astro'
 import Scene from '../components/Scene.astro'
 import Hider from '../components/Hider.astro'
 import { ownBuilds, buildUrl, floorsOf, SITE } from '../lib/builds'
-import { STACK } from '../lib/stack'
+import { FREE_OFFER, STACK } from '../lib/stack'
 
 const own = await ownBuilds()
 // Every room adds a photo to the first load, so the home page stays at three however many builds there are.
@@ -18,8 +18,8 @@ const stack = STACK.map(({ slug, floor, sign }) => {
   if (!build) throw new Error(`src/lib/stack.ts names "${slug}", but there is no owner build with that folder`)
   return { build, sign, floor: floorsOf(build)[floor] }
 })
-const freeBuild = own.find(b => b.data.kind === 'free' && b.data.set)
-if (!freeBuild) throw new Error('The home page links to free instructions, but no owner build is free and names its set')
+const freeBuild = own.find(b => b.id === FREE_OFFER && b.data.kind === 'free' && b.data.set)
+if (!freeBuild) throw new Error(`src/lib/stack.ts offers "${FREE_OFFER}", but there is no free owner build with that folder and a set`)
 const freeCta = `Get the free LEGO ${freeBuild.data.set!.number} instructions`
 const crossing = { street: 'spill', castle: 'ghost', harbour: 'tentacle' } as const
 const cta = { free: 'Get the free plans', freestyle: 'Look around inside', credited: 'See the whole build' }
