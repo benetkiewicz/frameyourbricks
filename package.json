@@ -12,7 +12,8 @@
     "check": "node scripts/check.mjs",
     "new": "node scripts/new-build.mjs",
     "straighten": "node scripts/straighten.mjs",
-    "review": "node scripts/review.mjs"
+    "review": "node scripts/review.mjs",
+    "guide-art": "node scripts/guide-art.mjs"
   },
   "dependencies": {
     "astro": "^7.5.3",

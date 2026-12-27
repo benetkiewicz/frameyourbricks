@@ -8,6 +8,7 @@ import Prop from '../components/Prop.astro'
 import Scene from '../components/Scene.astro'
 import Hider from '../components/Hider.astro'
 import { ownBuilds, buildUrl, floorsOf, SITE } from '../lib/builds'
+import { GUIDE_URL } from '../lib/frame'
 import { FREE_OFFER, STACK } from '../lib/stack'
 
 const own = await ownBuilds()
@@ -98,7 +99,7 @@ const description = `LEGO® sets rebuilt as three little scenes inside a 25 × 2
         <li>
           <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="none" d="M60 3 36 14M60 3l24 11"/><path fill="#17130f" d="M28 14h64v62H28z"/><path fill="#ff8fc0" d="M36 21h48v14H36z"/><path fill="#ffc914" d="M36 38h48v14H36z"/><path fill="#a6d82b" d="M36 55h48v14H36z"/></svg>
           <h3>Frame it</h3>
-          <p>It goes into a 25 × 25 cm IKEA SANNAHED frame. Check the depth before you close the back, especially hats and hair.</p>
+          <p>It goes into a 25 × 25 cm IKEA SANNAHED frame. Check the depth before you close the back, especially hats and hair. <a href={GUIDE_URL}>See what fits</a></p>
         </li>
       </ol>
     </div>

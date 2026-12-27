@@ -99,6 +99,12 @@ Only Espresso Lane is still marked `filler: true`. Delete its folder in `src/con
 
 `src/lib/stack.ts` says which floor of which build goes where, and which free build the main button offers.
 
+### Change the frame guide
+
+The text is in `src/pages/guides/lego-ikea-sannahed-frame.astro` and its photos in `src/assets/guide/`. All measurements
+come from `src/lib/frame.ts`. After changing one, run `npm run guide-art` to redraw the
+printable PDF.
+
 ## Still to do
 
 - [ ] Try the lift in Safari, in Firefox and on a real phone. So far it has only been tested in Chromium.

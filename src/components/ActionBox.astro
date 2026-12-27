@@ -1,5 +1,6 @@
 ---
 import { filesOf, type Build } from '../lib/builds'
+import { GUIDE_URL } from '../lib/frame'
 import Icon from './Icon.astro'
 interface Props { build: Build }
 const { build } = Astro.props
@@ -46,5 +47,6 @@ const [main, ...others] = filesOf(build)
       </p>
     </>
   )}
+  <p><a href={GUIDE_URL}>Will it fit the frame? Here is the guide</a></p>
   <slot />
 </section>

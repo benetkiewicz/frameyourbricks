@@ -42,11 +42,16 @@ async function card(photo: Buffer, background: string, tilt: number) {
 
 export async function getStaticPaths() {
   const builds = await allBuilds()
-  return [{ params: { slug: 'home' }, props: { builds } }, ...builds.map(build => ({ params: { slug: build.id }, props: { build } }))]
+  return [{ params: { slug: 'home' }, props: { builds } }, { params: { slug: 'sannahed-guide' }, props: { guide: true } }, ...builds.map(build => ({ params: { slug: build.id }, props: { build } }))]
 }
 
-export const GET: APIRoute<{ build?: Build; builds?: Build[] }> = async ({ props }) => {
-  const image = props.build
+export const GET: APIRoute<{ build?: Build; builds?: Build[]; guide?: boolean }> = async ({ props }) => {
+  const image = props.guide
+    ? await sharp(await card(await sharp('src/assets/guide/fitted.jpg').toBuffer(), ROOM_HEX.lime, -2))
+        .composite([{ input: 'src/assets/guide/share-lettering.png' }])
+        .jpeg({ quality: 82, mozjpeg: true })
+        .toBuffer()
+    : props.build
     ? await card(await sharp(original(props.build)).toBuffer(), ROOM_HEX[props.build.data.room], tiltOf(props.build))
     : await card(await stackPhoto(props.builds!), ROOM_HEX.sun, -2)
   return new Response(new Uint8Array(image), { headers: { 'content-type': 'image/jpeg' } })

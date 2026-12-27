@@ -8,6 +8,7 @@ const out = process.argv[2] ?? 'review/latest'
 const PAGES = {
   home: '/',
   gallery: '/builds/',
+  guide: '/guides/lego-ikea-sannahed-frame/',
   yule: '/builds/countdown-to-the-yule-ball/',
   express: '/builds/hogwarts-express/',
   hogwarts: '/builds/after-hours-at-hogwarts/',

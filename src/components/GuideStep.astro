@@ -1,0 +1,33 @@
+---
+import type { ImageMetadata } from 'astro'
+import Photo from './Photo.astro'
+
+interface Props {
+  number: number
+  title: string
+  photo: ImageMetadata
+  alt: string
+  /** `line` is drawn in percent of the photo's width, from under the sticker to the spot it explains. */
+  sticker?: { text: string; at: string; line: string; onDark?: boolean }
+}
+const { number, title, photo, alt, sticker } = Astro.props
+---
+<section class={`floor floor-${number - 1}`} aria-labelledby={`step-${number}`}>
+  <div class="wrap">
+    <figure class="window">
+      <Photo src={photo} alt={alt} sizes="(min-width: 900px) 44vw, 92vw" widths={[480, 800, 1200]} />
+      {sticker && (
+        <>
+          <svg class:list={['pointer', { 'on-dark': sticker.onDark }]} viewBox={`0 0 100 ${(photo.height / photo.width) * 100}`} aria-hidden="true"><path d={sticker.line} /></svg>
+          <span class="tag" style={sticker.at}>{sticker.text}</span>
+        </>
+      )}
+      <slot name="hider" />
+    </figure>
+    <div>
+      <p class="floor-sign">Step {number}</p>
+      <h2 id={`step-${number}`}>{title}</h2>
+      <p><slot /></p>
+    </div>
+  </div>
+</section>
