@@ -193,6 +193,7 @@ main:focus { outline: 0 }
 .hero .small { margin-top: 2.4cqi; padding: .18em 0 .22em; border: 2.2cqi solid; border-color: #2e2822 #1d1814 var(--ink) #241f1a; background: var(--chalk); font-size: 10.6cqi; line-height: 1; text-align: center }
 .hero-copy { grid-area: copy; max-width: 34em; font-size: clamp(1.125rem, 1.5vw, 1.3rem) }
 .hero-copy .btn { margin-top: 26px }
+.also { display: flex; align-items: center; width: fit-content; min-height: 44px; margin-top: 14px; font-weight: 700 }
 .stack-place { grid-area: stack; position: relative; padding: 0 34px 54px 0 }
 .stack { display: grid; gap: 14px; border: clamp(14px, 2vw, 28px) solid; border-color: #3a332c #221c17 #0f0c0a #2b2520; background: var(--ink); box-shadow: 16px 16px 0 #b98a00 }
 .stack li { position: relative }
@@ -290,6 +291,7 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
 .flat .lift { grid-area: lift; align-self: start; position: sticky; top: 8px }
 .flat-copy { grid-area: copy; display: flex; flex-direction: column; gap: 20px }
 .set { font-weight: 700 }
+.shortcut { display: none }
 .story p + p { margin-top: .8em }
 .action { position: relative; display: grid; gap: 16px; margin-top: 8px; padding: 22px 24px 24px; border: var(--line); background: var(--chalk); box-shadow: 10px 10px 0 var(--ink) }
 .action h2 { font-size: 1.5rem }
@@ -428,6 +430,8 @@ a:hover .plate-name { text-decoration: underline 3px; text-underline-offset: 5px
   .plate { margin-top: 24px }
   .flat .wrap { grid-template: 'title' 'lift' 'copy' / minmax(0, 1fr); gap: 10px }
   .flat-title { gap: 10px }
+  .shortcut { display: block }
+  .shortcut a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700 }
   .flat-copy { margin-top: 18px; gap: 24px }
   .action { order: -1 }
   .floor { padding-top: 32px }

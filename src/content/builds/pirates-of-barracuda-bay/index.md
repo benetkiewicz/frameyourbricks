@@ -15,6 +15,9 @@ plans:
 photo: ./photo.jpg
 alt: "Black shadow-box frame packed with a LEGO pirate hideout: a jail and an inn on top, a tavern in the middle, and a cannon, a skull flag and a skeleton on the beach."
 summary: "The ship is wrecked, so the crew has moved into a picture frame. There is an inn upstairs, a cannon on the beach, and one tenant behind bars who stopped complaining years ago."
+search:
+  title: "LEGO® 21322 Pirates of Barracuda Bay in a Photo Frame"
+  description: "LEGO® 21322 Pirates of Barracuda Bay as a framed pirate hideout. See my build of MOC-84700 by Bejkrools floor by floor, with a link to the paid plans."
 floors:
   - title: Rooms at José’s Inn
     text: "The parrot runs the front desk. The view is lovely, the treasure chest is not for guests, and the gentleman in the cell has been waiting for his key since forever."

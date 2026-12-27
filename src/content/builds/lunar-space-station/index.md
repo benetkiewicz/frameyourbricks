@@ -13,6 +13,9 @@ plans:
 photo: ./photo.jpg
 alt: "Black frame with a white LEGO space station stacked down one side and an astronaut floating outside beside the solar panels."
 summary: "Even astronauts need a bunk. The station stacks three little modules along one side of the frame, leaving just enough outer space for a spacewalk."
+search:
+  title: "LEGO® Space Station in a Photo Frame – MOC-35059"
+  description: "A three-module LEGO® space station in a picture frame, built from set 60226 and some spares. Designed by beewiks, with a link to the plans for MOC-35059."
 floors:
   - title: A snack with the station robot
     text: The robot does not eat. The robot likes to be asked.

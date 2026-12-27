@@ -32,6 +32,8 @@ const builds = defineCollection({
         unframed: z.boolean().default(false),
         alt: z.string(),
         summary: z.string().max(200),
+        intro: z.string().max(140).optional(),
+        search: z.strictObject({ title: z.string().max(60), description: z.string().max(165) }).optional(),
         floors: z
           .array(z.strictObject({ title: z.string(), text: z.string().optional(), crop: rect.optional() }))
           .length(3),

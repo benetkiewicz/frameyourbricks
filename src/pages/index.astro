@@ -18,12 +18,15 @@ const stack = STACK.map(({ slug, floor, sign }) => {
   if (!build) throw new Error(`src/lib/stack.ts names "${slug}", but there is no owner build with that folder`)
   return { build, sign, floor: floorsOf(build)[floor] }
 })
+const freeBuild = own.find(b => b.data.kind === 'free' && b.data.set)
+if (!freeBuild) throw new Error('The home page links to free instructions, but no owner build is free and names its set')
+const freeCta = `Get the free LEGO ${freeBuild.data.set!.number} instructions`
 const crossing = { street: 'spill', castle: 'ghost', harbour: 'tentacle' } as const
 const cta = { free: 'Get the free plans', freestyle: 'Look around inside', credited: 'See the whole build' }
-const description = 'Fan-made LEGO® builds that trim big sets down to three floors of tiny stories, a few studs deep, inside an IKEA picture frame.'
+const description = `LEGO® sets rebuilt as three little scenes inside a 25 × 25 cm IKEA SANNAHED frame. Get the free LEGO ${freeBuild.data.set!.number} instructions or browse all the builds.`
 ---
 <Base
-  title="Frame Your Bricks: big LEGO® sets in small frames"
+  title="LEGO® Builds in IKEA SANNAHED Frames | Frame Your Bricks"
   {description}
   path="/"
   jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Frame Your Bricks', url: SITE + '/', description, inLanguage: 'en' }}
@@ -50,8 +53,9 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
         <p class="depth">Only a few studs deep</p>
       </div>
       <div class="hero-copy">
-        <p>Take a big LEGO® set, keep the best three scenes and rebuild them a few studs deep. Now the whole thing hangs on a wall in an IKEA picture frame.</p>
-        <a class="btn" href="/builds/">See all the builds<Icon name="next" /></a>
+        <p>Take a big LEGO® set, keep the best three scenes and rebuild them a few studs deep. Now the whole thing hangs on a wall in an IKEA SANNAHED frame.</p>
+        <a class="btn" href={buildUrl(freeBuild)}>{freeCta}<Icon name="next" /></a>
+        <a class="also" href="/builds/">See all the builds</a>
       </div>
     </div>
     <Prop name="brick" class="hero-brick" color="#f0392b" />
@@ -78,7 +82,7 @@ const description = 'Fan-made LEGO® builds that trim big sets down to three flo
   <section class="room room-tomato how" id="how-it-works" aria-labelledby="how-title">
     <div class="wrap">
       <h2 id="how-title">How it works</h2>
-      <p class="how-end">MOC means “My Own Creation”. That is all the jargon you need. <a href="/builds/kind/free/">Start with a free plan</a></p>
+      <p class="how-end">MOC means “My Own Creation”. That is all the jargon you need. <a href={buildUrl(freeBuild)}>{freeCta}</a></p>
       <ol class="stairs">
         <li>
           <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="#ffc914" d="M14 22h70v48H14z"/><path fill="#12a5b8" d="M84 22l22-12v48L84 70z"/><path fill="#fffdf5" d="M14 22 36 10h70L84 22z"/><path fill="#f0392b" d="M26 34h26v22H26z"/></svg>

@@ -8,7 +8,7 @@ import Icon from '../../components/Icon.astro'
 import Lift from '../../components/Lift.astro'
 import Photo from '../../components/Photo.astro'
 import Scene from '../../components/Scene.astro'
-import { allBuilds, buildUrl, floorsOf, hidingPlaceOf, tiltOf, SITE, type Build } from '../../lib/builds'
+import { allBuilds, buildUrl, filesOf, floorsOf, hidingPlaceOf, tiltOf, SITE, type Build } from '../../lib/builds'
 
 export async function getStaticPaths() {
   const builds = await allBuilds()
@@ -29,7 +29,10 @@ const floors = floorsOf(build)
 const path = buildUrl(build)
 const image = `/og/${build.id}.jpg`
 const byline = data.kind === 'credited' ? ` by ${data.designer!.name}` : ''
-const description = `${data.name}${byline}, a framed LEGO® build. ${data.summary}`
+const title = data.search?.title ?? `${data.name}${byline} | Frame Your Bricks`
+const description = data.search?.description ?? `${data.name}${byline}, a framed LEGO® build. ${data.summary}`
+const [mainFile] = filesOf(build)
+const size = [data.pieces && `${data.pieces} pieces`, data.steps && `${data.steps} steps`].filter(Boolean).join(' · ')
 const designUrl = data.designer?.url ?? data.plans?.url
 const provenance = data.set || data.designer || data.photos.length > 0
 const jsonLd = {
@@ -43,7 +46,7 @@ const jsonLd = {
   ...(data.set && { isBasedOn: { '@type': 'Product', name: `LEGO ${data.set.name}`, sku: data.set.number, brand: { '@type': 'Brand', name: 'LEGO' } } }),
 }
 ---
-<Base title={`${data.name}${byline} | Frame Your Bricks`} {description} {path} room={data.room} {image} imageAlt={data.alt} {jsonLd} article>
+<Base {title} {description} {path} room={data.room} {image} imageAlt={data.alt} {jsonLd} article>
   <article>
     <section class={`room room-${data.room} flat`}>
       <div class="wrap">
@@ -52,10 +55,18 @@ const jsonLd = {
           <a class="up" href="/builds/"><Icon name="back" />All builds</a>
           <Badge {build} />
           <h1>{data.name}</h1>
+          {data.intro
+            ? <p class="set">{data.intro}</p>
+            : data.set && <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}{data.set.plus && `, plus ${data.set.plus}`}</p>}
+          {mainFile && (
+            <div class="shortcut">
+              {size && <p>{size}</p>}
+              <a href="#action-title"><Icon name="down" />Go to the free {mainFile.label.toLowerCase()}</a>
+            </div>
+          )}
         </header>
         <Lift {build} linkable sizes={LIFT_SIZES} widths={[480, 800, 1200, 1600]} eager />
         <div class="flat-copy">
-          {data.set && <p class="set">Built from LEGO® {data.set.name}, set {data.set.number}{data.set.plus && `, plus ${data.set.plus}`}</p>}
           <div class="story"><Content /></div>
           <ActionBox {build}>{hiding === 'action-box' && <Hider class="on-action" />}</ActionBox>
         </div>

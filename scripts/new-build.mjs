@@ -35,7 +35,10 @@ room: pool        # pool, bubblegum, lime or sun
 set: { name: Name of the set, number: "00000" }   # delete this line if there is no set
 photo: ./photo.jpg
 alt: "What the photo shows, for people who cannot see it."
-summary: "One or two sentences for the home page and search results, 200 characters at most."
+summary: "One or two sentences for the home page, 200 characters at most."
+search:           # what Google and shared links show: set number first, then what the visitor gets
+  title: "LEGO® 00000 Name of the Set in a Photo Frame"
+  description: "What the build is, which set it uses and whether there are plans. 165 characters at most."
 floors:           # crop is [left, top, width, height] in percent; npm run straighten writes it for you
   - title: Top floor
     text: What happens here.
