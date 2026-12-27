@@ -1,0 +1,52 @@
+// npm run new -- my-slug --kind free|freestyle|paid|spotted
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { parseArgs } from 'node:util'
+
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { kind: { type: 'string', default: 'freestyle' } } })
+const [slug] = positionals
+const extras = {
+  free: `pieces: 100
+steps: 10
+files:            # put these in public/downloads/${slug}/, the first one becomes the big button
+  - { file: ${slug}.pdf, label: Building instructions }
+note: One thing to watch out for.
+`,
+  freestyle: '',
+  paid: `designer: { name: Designer, url: "https://rebrickable.com/" }
+buy: { store: Rebrickable, url: "https://rebrickable.com/", mocId: MOC-00000 }
+`,
+  spotted: '',
+}
+if (!/^[a-z0-9-]+$/.test(slug ?? '') || slug === 'kind' || !(values.kind in extras)) {
+  console.error('Usage: npm run new -- my-slug --kind free|freestyle|paid|spotted')
+  process.exit(1)
+}
+const folder = `src/content/builds/${slug}`
+if (existsSync(`${folder}/index.md`)) {
+  console.error(`${folder}/index.md already exists`)
+  process.exit(1)
+}
+mkdirSync(folder, { recursive: true })
+writeFileSync(`${folder}/index.md`, `---
+name: ${slug.split('-').map(w => w[0]?.toUpperCase() + w.slice(1)).join(' ')}
+kind: ${values.kind}
+order: 0          # lowest number comes first
+room: pool        # pool, bubblegum, lime or sun
+set: { name: Name of the set, number: "00000" }   # delete this line if there is no set
+photo: ./photo.jpg
+alt: "What the photo shows, for people who cannot see it."
+summary: "One or two sentences for the home page and search results, 200 characters at most."
+floors:           # crop is [left, top, width, height] in percent; npm run straighten writes it for you
+  - title: Top floor
+    text: What happens here.
+    crop: [6, 6, 88, 30]
+  - title: Middle floor
+    text: What happens here.
+    crop: [6, 35, 88, 30]
+  - title: Ground floor
+    text: What happens here.
+    crop: [6, 64, 88, 30]
+${extras[values.kind]}---
+The longer story for the build page.
+`)
+console.log(`Created ${folder}/index.md\nNext: npm run straighten -- <photo> ${slug}`)
