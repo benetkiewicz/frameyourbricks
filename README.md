@@ -106,6 +106,11 @@ The text is in `src/pages/guides/lego-ikea-sannahed-frame.astro` and its photos 
 come from `src/lib/frame.ts`. After changing one, run `npm run guide-art` to redraw the
 printable PDF.
 
+### Change the about page
+
+The text is in `src/pages/about.astro`. Your name and your own site come from `src/lib/author.ts`, and so does
+the identity in the structured data of the home page, the frame guide and your own designs. Only the basement links to the page.
+
 ## Still to do
 
 - [ ] Try the lift in Safari, in Firefox and on a real phone. So far it has only been tested in Chromium.

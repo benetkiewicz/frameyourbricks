@@ -9,6 +9,7 @@ const PAGES = {
   home: '/',
   gallery: '/builds/',
   guide: '/guides/lego-ikea-sannahed-frame/',
+  about: '/about/',
   yule: '/builds/countdown-to-the-yule-ball/',
   express: '/builds/hogwarts-express/',
   hogwarts: '/builds/after-hours-at-hogwarts/',

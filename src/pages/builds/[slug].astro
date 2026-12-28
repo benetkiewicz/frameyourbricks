@@ -9,6 +9,7 @@ import Lift from '../../components/Lift.astro'
 import Photo from '../../components/Photo.astro'
 import Scene from '../../components/Scene.astro'
 import { allBuilds, buildUrl, filesOf, floorsOf, hidingPlaceOf, tiltOf, SITE, type Build } from '../../lib/builds'
+import { AUTHOR_REF } from '../../lib/author'
 
 export async function getStaticPaths() {
   const builds = await allBuilds()
@@ -46,7 +47,7 @@ const jsonLd = {
   description: data.summary,
   url: SITE + path,
   image: { '@type': 'ImageObject', contentUrl: SITE + image, caption: data.alt },
-  ...(data.designer && { creator: { '@type': 'Person', name: data.designer.name, ...(data.designer.url && { url: data.designer.url }) } }),
+  creator: data.designer ? { '@type': 'Person', name: data.designer.name, ...(data.designer.url && { url: data.designer.url }) } : AUTHOR_REF,
   ...(basedOn.length > 0 && { isBasedOn: basedOn }),
 }
 ---
