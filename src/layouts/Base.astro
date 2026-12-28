@@ -2,6 +2,7 @@
 import '../styles/site.css'
 import signage from '../fonts/signage.woff2?url'
 import { SITE, ROOM_HEX } from '../lib/builds'
+import { ABOUT_URL, AUTHOR } from '../lib/author'
 import { GUIDE_URL } from '../lib/frame'
 
 interface Props {
@@ -67,6 +68,7 @@ const roomHex = room === 'plaster' ? '#fff4dc' : ROOM_HEX[room]
           <a href="/#how-it-works">How it works</a>
           <a href={GUIDE_URL}>Frame guide</a>
         </nav>
+        <p>Built, framed and dusted by <a href={ABOUT_URL} rel="author" aria-current={path === ABOUT_URL ? 'page' : undefined}>{AUTHOR.name}</a>.</p>
         <p class="legal">Frame Your Bricks is a fan project. LEGO® is a trademark of the LEGO Group, and SANNAHED is an IKEA product. Neither company sponsors, authorizes or endorses this site.</p>
       </div>
     </footer>

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro'
+import Badge from '../components/Badge.astro'
+import Hider from '../components/Hider.astro'
+import Icon from '../components/Icon.astro'
+import Photo from '../components/Photo.astro'
+import { ownBuilds, buildUrl, tiltOf, SITE } from '../lib/builds'
+import { ABOUT_URL, AUTHOR, AUTHOR_REF } from '../lib/author'
+import { GUIDE_URL } from '../lib/frame'
+
+const own = await ownBuilds()
+const saturday = own.find(b => b.id === 'saturday-at-espresso-lane')!
+const station = own.find(b => b.id === 'lunar-space-station')!
+const designs = [saturday, station]
+const title = `About ${AUTHOR.name} | Frame Your Bricks`
+const description = `${AUTHOR.name} builds the framed LEGO® scenes on this site, designs the free plans and wrote the frame guide. Say hello at benetkiewicz.pl.`
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: title,
+  url: SITE + ABOUT_URL,
+  inLanguage: 'en',
+  mainEntity: {
+    ...AUTHOR_REF,
+    description: 'Software developer who rebuilds LEGO sets as three-floor scenes in picture frames.',
+    sameAs: [AUTHOR.site, 'https://www.linkedin.com/in/piotrbenetkiewicz', 'https://github.com/benetkiewicz'],
+  },
+}
+---
+<Base {title} {description} path={ABOUT_URL} room="pool" {jsonLd}>
+  <section class="room room-pool flat about">
+    <div class="wrap">
+      <header class="flat-title">
+        <span class="badge">The caretaker</span>
+        <h1>{AUTHOR.name}</h1>
+        <p class="set">I build the LEGO® frames on this site, design the free plans and wrote the <a href={GUIDE_URL}>frame guide</a>.</p>
+      </header>
+      <figure class="lift portrait" style="--tilt:-2.2deg">
+        <div class="hang">
+          <div class="photo unframed"><Photo src={saturday.data.photo} crop={[66.5, 41, 26, 26]} alt="A LEGO minifigure with grey hair, glasses and a red checked shirt, waving from a café table with a croissant on it." sizes="(min-width: 900px) 420px, 84vw" widths={[416]} quality={70} eager /></div>
+        </div>
+        <figcaption>Not me. He just waves at everybody.</figcaption>
+      </figure>
+      <div class="flat-copy">
+        <div class="story">
+          <p>By day I am a software developer. After hours I take big sets apart and look for the three scenes worth keeping.</p>
+          <p>I build other people’s designs too, and their names are on those pages. The sky behind the <a href={buildUrl(station)}>space station</a> is my daughter’s work.</p>
+        </div>
+        <section class="action" aria-labelledby="contact-title">
+          <Hider class="on-action" />
+          <h2 id="contact-title">Ring the bell</h2>
+          <p>Stuck on a step, or found a mistake in the plans? My own site has all the ways to reach me.</p>
+          <a class="btn" href={AUTHOR.site} rel="me noopener"><Icon name="out" /><span>Say hello at benetkiewicz.pl</span></a>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <nav class="room room-sun next-door" aria-labelledby="next-title">
+    <div class="wrap">
+      <div>
+        <h2 id="next-title">Two of my own</h2>
+        <a class="btn" href="/builds/">See all the builds<Icon name="next" /></a>
+      </div>
+      <ul>
+        {designs.map(b => (
+          <li class={`room-${b.data.room}`} style={`--tilt:${tiltOf(b)}deg`}>
+            <a href={buildUrl(b)}>
+              <span class="hang"><span class="photo"><Photo src={b.data.photo} alt="" sizes="(min-width: 900px) 22vw, 42vw" widths={[320, 480, 640]} quality={45} /></span></span>
+              <span class="plate"><span class="plate-name">{b.data.name}</span><Badge build={b} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</Base>

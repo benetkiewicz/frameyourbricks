@@ -9,6 +9,7 @@ import Icon from '../../components/Icon.astro'
 import Photo from '../../components/Photo.astro'
 import Prop from '../../components/Prop.astro'
 import { ownBuilds, buildUrl, tiltOf, SITE } from '../../lib/builds'
+import { AUTHOR_REF } from '../../lib/author'
 import { BUILD, FIT_SHEET, FRAME, GUIDE_URL } from '../../lib/frame'
 import { FREE_OFFER } from '../../lib/stack'
 import fitted from '../../assets/guide/fitted.jpg'
@@ -34,7 +35,8 @@ const jsonLd = {
   url: SITE + GUIDE_URL,
   image: SITE + fitted.src,
   inLanguage: 'en',
-  publisher: { '@type': 'Organization', name: 'Frame Your Bricks', url: SITE + '/' },
+  author: AUTHOR_REF,
+  publisher: AUTHOR_REF,
 }
 ---
 <Base {title} {description} path={GUIDE_URL} room="lime" image="/og/sannahed-guide.jpg" imageAlt={fittedAlt} {jsonLd} article>
